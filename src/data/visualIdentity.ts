@@ -85,15 +85,6 @@ export const constructionSteps = [
   { id: 'final', label: 'Composição final', text: 'Retângulo azul e nome em branco formam a logomarca: um único arquivo, exibido sempre intacto.' },
 ] as const
 
-export const symbology = [
-  { id: 'retangulo', title: 'Retângulo', words: ['autoridade', 'estabilidade', 'força'], text: 'Desperta a ideia de confiança, credibilidade e consistência.' },
-  { id: 'inclinacao', title: 'Inclinação e cantos arredondados', words: ['modernidade', 'ousadia'], text: 'Sugerem uma marca em movimento, sem perder a solidez da forma.' },
-  { id: 'azul', title: 'Cor azul', words: ['devoção', 'fé', 'aspiração', 'sinceridade', 'lealdade', 'confiança', 'tranquilidade'], text: 'Cor do retângulo e do slogan.' },
-  { id: 'branco', title: 'Cor branca', words: ['pureza', 'sinceridade', 'verdade'], text: 'Cor do nome GAZIN.' },
-] as const
-
-export const symbologyClosing = 'Todas essas formas foram encaixadas de forma simétrica, produzindo um elemento que traduz as qualidades e virtudes do Grupo Gazin. A marca é sinônimo de uma promessa de credibilidade, confiabilidade, ética, eficiência e segurança para funcionários, clientes e comunidade.'
-
 export const sloganNotes = [
   'O slogan complementa e justifica os valores da marca.',
   'Na tela, o slogan usa o azul digital #080EA0; na impressão, o mesmo Blue 072 C do retângulo.',
@@ -239,20 +230,12 @@ export const misuses: Misuse[] = [
 ]
 
 /* ── 02.8 Elementos gráficos ───────────────────────────────────────────────── */
-export const documentedElements = [
-  { id: 'retangulo', title: 'Retângulo inclinado', text: 'Base geométrica da marca: autoridade, estabilidade e força.' },
-  { id: 'cantos', title: 'Cantos arredondados', text: 'Suavizam a forma e sugerem modernidade e ousadia.' },
-  { id: 'azul', title: 'Predominância do azul', text: 'O retângulo azul é o campo onde a marca acontece.' },
-  { id: 'tipografia', title: 'Composição tipográfica', text: 'Nome em branco dentro da forma; slogan em azul, abaixo.' },
-  { id: 'equilibrio', title: 'Equilíbrio geométrico', text: 'Formas encaixadas de forma simétrica, num único elemento.' },
+/** Elementos da logomarca e seus significados (antiga "Simbologia" da 02.1). */
+export const symbology = [
+  { id: 'retangulo', title: 'Retângulo inclinado', words: ['autoridade', 'estabilidade', 'força'], text: 'Base geométrica da marca: desperta a ideia de confiança, credibilidade e consistência.' },
+  { id: 'inclinacao', title: 'Inclinação e cantos arredondados', words: ['modernidade', 'ousadia'], text: 'Suavizam a forma e sugerem uma marca em movimento, sem perder a solidez.' },
+  { id: 'azul', title: 'Cor azul', words: ['devoção', 'fé', 'aspiração', 'sinceridade', 'lealdade', 'confiança', 'tranquilidade'], text: 'O retângulo azul é o campo onde a marca acontece. Também é a cor do slogan.' },
+  { id: 'branco', title: 'Nome em branco', words: ['pureza', 'sinceridade', 'verdade'], text: 'O nome GAZIN, em branco, ocupa o interior da forma.' },
 ] as const
 
-export const digitalElements = [
-  { id: 'dna', title: 'DNA tridimensional', text: 'Metáfora central do Manual da Marca: a marca como código que se repete em tudo.' },
-  { id: 'particulas', title: 'Micropartículas azuis', text: 'Pontos de luz que constroem formas e reagem ao movimento.' },
-  { id: 'conexoes', title: 'Linhas de conexão', text: 'Ligam ideias, pessoas e capítulos.' },
-  { id: 'gradientes', title: 'Gradientes azuis', text: 'Derivados dos dois azuis da interface, nunca multicoloridos.' },
-  { id: 'luz', title: 'Iluminação branca e azul', text: 'Brilhos discretos que dão profundidade aos fundos escuros.' },
-  { id: 'geometria', title: 'Formas geométricas sutis', text: 'Linhas, nós e diagonais que ecoam a inclinação da marca.' },
-  { id: 'movimento', title: 'Animações suaves', text: 'Movimento que explica, sempre respeitando a redução de movimento.' },
-] as const
+export const symbologyClosing = 'Todas essas formas foram encaixadas de forma simétrica, produzindo um elemento que traduz as qualidades e virtudes do Grupo Gazin. A marca é sinônimo de uma promessa de credibilidade, confiabilidade, ética, eficiência e segurança para funcionários, clientes e comunidade.'

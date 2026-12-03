@@ -1,6 +1,6 @@
 // Capítulo · Nossas Marcas.
 //
-// Fonte: "Portfolio_Marcas_Grupo_Gazin.pdf" (90 páginas). Só as dez marcas, seus segmentos (como
+// Fonte: "Portfolio_Marcas_Grupo_Gazin.pdf" (90 páginas). Só as marcas (a Gazin A–Z foi retirada), seus segmentos (como
 // no sumário do PDF) e uma síntese editorial curta. Não entram aplicações, embalagens,
 // estratégias, registros, acompanhamentos, datas, vendas ou status comercial. Logos extraídas do
 // PDF por scripts/import-our-brands.mjs (sem redesenho nem recoloração).
@@ -20,7 +20,6 @@ export type OurBrand = { id: LogoId; name: string; segment: string; description:
 const brand = (id: LogoId, name: string, segment: string, description: string): OurBrand => ({ id, name, segment, description, logo: files[id] })
 
 export const ourBrands: OurBrand[] = [
-  brand('gazin-a-z', 'Gazin A–Z', 'Compras e serviços', 'A Gazin A–Z é uma marca voltada à experiência de compras e serviços, reunindo diferentes categorias de produtos e soluções em uma proposta que busca praticidade e conveniência para o consumidor.'),
   brand('gamerzone', 'GamerZone', 'Produtos gamers', 'A GamerZone é uma marca dedicada ao universo gamer, com produtos e acessórios voltados ao entretenimento, à tecnologia e à experiência dos jogadores.'),
   brand('done', 'DONE', 'Eletrodomésticos e utilidades', 'A DONE reúne eletrodomésticos, eletroportáteis e utilidades domésticas, com uma proposta de oferecer funcionalidade e praticidade para as atividades do dia a dia.'),
   brand('ecoflash', 'Ecoflash', 'Mobilidade urbana', 'A Ecoflash é voltada a soluções de mobilidade urbana, incluindo bicicletas elétricas, patinetes e scooters, com uma identidade associada à praticidade, à agilidade e à mobilidade.'),

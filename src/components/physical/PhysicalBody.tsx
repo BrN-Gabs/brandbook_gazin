@@ -11,13 +11,13 @@ const base = import.meta.env.BASE_URL
  * Same anatomy as the other bento cards (number, title, text), so ids and navigation stay.
  * `side` continues the text column (guidelines); `children` fill the visual column.
  */
-function Card({ subsection, text, className = '', side, children }: { subsection: Subsection; text: string; className?: string; side?: ReactNode; children: ReactNode }) {
+function Card({ subsection, text, className = '', side, note, children }: { subsection: Subsection; text: string; className?: string; side?: ReactNode; note?: ReactNode; children: ReactNode }) {
   return <article id={subsection.id} className={`subsection cf-card ${className}`} data-status={subsection.status} aria-labelledby={`${subsection.id}-title`}>
     <header className="subsection-head">
       <span className="subsection-number">{subsection.number}</span>
       <h3 id={`${subsection.id}-title`}>{subsection.title}</h3>
     </header>
-    <div className="subsection-text"><p>{text}</p></div>
+    <div className="subsection-text"><p>{text}</p>{note}</div>
     {side && <div className="cf-side">{side}</div>}
     <div className="cf-content">{children}</div>
   </article>
@@ -75,7 +75,8 @@ export function PhysicalBody({ chapter }: { chapter: Chapter }) {
   const [facadeSection, internalSection, pdvSection, uniformSection, signageSection] = chapter.subsections
   const layout = photo('layout-loja')
   return <div className="chapter-body layout-bento layout-physical">
-    <Card subsection={facadeSection} text={facades.text} className="is-facade is-split" side={<Guidelines items={facades.guidelines} />}>
+    <Card subsection={facadeSection} text={facades.text} className="is-facade is-split" side={<Guidelines items={facades.guidelines} />}
+      note={<p className="cf-technical"><b>{facades.highlight.title}</b>{facades.highlight.text}</p>}>
       <InteractiveImageGuide image={facades.image} hotspots={facades.hotspots} />
     </Card>
 
@@ -119,13 +120,13 @@ export function PhysicalBody({ chapter }: { chapter: Chapter }) {
     </Card>
 
     <Card subsection={signageSection} text={signage.text} className="is-signage is-split"
-      side={<InteractiveImageGuide image={signage.ambience.image} hotspots={signage.ambience.hotspots} />}>
+      side={<><InteractiveImageGuide image={signage.ambience.image} hotspots={signage.ambience.hotspots} />
+        <p className="cf-technical"><b>{signage.technical.title}</b>{signage.technical.text}<span className="cf-source">{manualPage(signage.technical.page)}</span></p></>}>
       <figure className="cf-plates">
         <div className="cf-plates-frame"><ManualPhoto image={signage.plates} fit="contain" /></div>
         <figcaption>{signage.plates.caption}<span className="cf-source">{manualPage(photo(signage.plates.id).source)}</span></figcaption>
       </figure>
       <Guidelines items={signage.guidelines} />
-      <p className="cf-technical"><b>{signage.technical.title}</b>{signage.technical.text}<span className="cf-source">{manualPage(signage.technical.page)}</span></p>
     </Card>
 
     <MerchandisingManualDownload />

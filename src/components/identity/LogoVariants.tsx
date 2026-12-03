@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { Download, PackageOpen } from 'lucide-react'
+import { Download } from 'lucide-react'
 import type { Subsection } from '../../data/brandChapters'
-import { logoArchive, logoAsset, variants, type Variant } from '../../data/visualIdentity'
+import { logoAsset, variants, type Variant } from '../../data/visualIdentity'
 import { IdentitySection, LogoVersion, RadioSegmented, rovingIndex } from './shared'
 
 const base = import.meta.env.BASE_URL
@@ -15,33 +15,6 @@ function DownloadLink({ variant, slogan, compact = false }: { variant: Variant; 
     <Download size={15} aria-hidden="true" />
     <span>{compact ? (slogan ? 'Com slogan' : 'Sem slogan') : `PNG ${slogan ? 'com' : 'sem'} slogan`}</span>
   </a>
-}
-
-/** All versions, with and without slogan, plus one archive. */
-function LogoDownloads() {
-  return <div className="vi-downloads" id="downloads-logomarca">
-    <div className="vi-downloads-head" data-vi-reveal>
-      <div>
-        <h4 className="vi-h4">Baixar a logomarca</h4>
-        <p className="vi-muted">Todas as versões corretas, em PNG com fundo transparente, com e sem slogan.</p>
-      </div>
-      <a className="vi-download is-primary" href={`${base}${logoArchive}`} download="gazin-logos.zip">
-        <PackageOpen size={17} aria-hidden="true" /><span>Baixar todas (.zip)</span>
-      </a>
-    </div>
-    <ul className="vi-downloads-grid">
-      {variants.map(variant => <li key={variant.id} data-vi-reveal>
-        <div className={`vi-downloads-thumb ${variant.backgrounds[0].dark ? 'is-dark' : 'is-light'}`} style={{ background: `var(${variant.backgrounds[0].token})` }}>
-          <LogoVersion id={variant.id} slogan decorative />
-        </div>
-        <strong>{variant.label}</strong>
-        <div className="vi-downloads-links">
-          <DownloadLink variant={variant} slogan compact />
-          <DownloadLink variant={variant} slogan={false} compact />
-        </div>
-      </li>)}
-    </ul>
-  </div>
 }
 
 export function LogoVariants({ subsection }: { subsection: Subsection }) {
@@ -98,6 +71,5 @@ export function LogoVariants({ subsection }: { subsection: Subsection }) {
         </div>
       </div>
     </div>
-    <LogoDownloads />
   </IdentitySection>
 }

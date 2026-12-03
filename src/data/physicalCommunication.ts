@@ -30,6 +30,8 @@ export const facades = {
     { title: 'Acessibilidade', text: 'Preservar entradas desobstruídas, seguras e acessíveis para os clientes.', page: 11 },
     { title: 'Padronização', text: 'Seguir os projetos, materiais e especificações aprovados pelas áreas responsáveis.', page: 20 },
   ] satisfies Guideline[],
+  /** Destaque editorial ao lado da foto (proposta, não citação do manual). */
+  highlight: { title: 'Primeira impressão', text: 'A fachada é a primeira peça de comunicação da loja: deve ser reconhecida à distância, de dia e à noite, e manter o mesmo padrão em todas as unidades.' },
   image: { id: 'fachada-noite', alt: 'Fachada de loja Gazin à noite, com duas logomarcas iluminadas, vitrines e entrada', caption: 'Fachada de loja Gazin' } satisfies Photo,
   hotspots: [
     { id: 'marca', label: 'Identificação da marca', x: 30, y: 27, page: 11, text: 'Logomarca conforme o manual de identidade visual, produzida em ACM nas fachadas e aplicações físicas.' },

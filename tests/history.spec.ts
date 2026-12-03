@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { historyEvents } from '../src/data/history'
 import { skipOpening } from './helpers'
+import { features } from '../src/data/features'
 
 const shots = 'docs/screenshots/history'
 const errorsOf = (page: Page) => {
@@ -22,14 +23,15 @@ const currentYear = (page: Page) => page.locator('.history-current b').textConte
 
 test.beforeAll(async () => { await mkdir(shots, { recursive: true }) })
 
-test('Nossa História: após os Pilares, antes do Posicionamento, no menu Essência e com 23 marcos', async ({ page }) => {
+test('Nossa História: após os Pilares, antes do Posicionamento, no menu Essência e com 26 marcos', async ({ page }) => {
   const errors = errorsOf(page)
   await page.goto('/')
   await skipOpening(page)
   const order = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id))
-  expect(order.slice(order.indexOf('pilares'), order.indexOf('pilares') + 4)).toEqual(['pilares', 'historia', 'arvore', 'posicionamento'])
+  const after = ['pilares', 'historia', ...(features.successTree ? ['arvore'] : []), 'posicionamento']
+  expect(order.slice(order.indexOf('pilares'), order.indexOf('pilares') + after.length)).toEqual(after)
   await expect(page.locator('#historia .history-item')).toHaveCount(historyEvents.length)
-  expect(historyEvents.map(event => event.year)).toEqual([1966, 1974, 1995, 1996, 1998, 2000, 2002, 2004, 2005, 2006, 2009, 2010, 2011, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023])
+  expect(historyEvents.map(event => event.year)).toEqual([1966, 1974, 1995, 1996, 1998, 2000, 2002, 2004, 2005, 2006, 2009, 2010, 2011, 2013, 2014, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026])
   for (const event of historyEvents) await expect(page.locator('#historia').getByRole('heading', { level: 3, name: event.title, exact: true })).toHaveCount(1)
   await expect(page.locator('#historia .history-closing')).toContainText('Nossa história continua')
 
@@ -44,7 +46,7 @@ test('Todas as fotografias existem e carregam', async ({ page, request }) => {
   await page.goto('/')
   await skipOpening(page)
   const sources = await page.locator('#historia .history-frame img').evaluateAll(images => images.map(image => image.getAttribute('src')!))
-  expect(sources).toHaveLength(historyEvents.length)
+  expect(sources).toHaveLength(historyEvents.reduce((total, event) => total + (event.photos?.length ?? 1), 0))
   for (const source of sources) {
     expect((await request.get(source)).status(), source).toBe(200)
     expect((await request.get(source.replace('-900.jpg', '-1800.jpg'))).status(), source).toBe(200)
@@ -83,10 +85,10 @@ test.describe('Desktop com movimento', () => {
     await pinScroll(page, 1)
     await page.waitForTimeout(1400)
     await page.screenshot({ path: `${shots}/desktop-fim.png` })
-    expect(await currentYear(page)).toBe('2023')
+    expect(await currentYear(page)).toBe('2026')
     await page.mouse.wheel(0, 1600)
     await page.waitForTimeout(1500)
-    await expect(page.locator('#arvore')).toBeInViewport()
+    await expect(page.locator(features.successTree ? '#arvore' : '#posicionamento')).toBeInViewport()
     expect(errors).toEqual([])
   })
 

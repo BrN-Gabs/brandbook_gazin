@@ -17,8 +17,8 @@ for (const width of sizes) {
     await page.evaluate(() => document.fonts.ready)
     await expect(page).toHaveTitle('Manual da Marca Gazin')
     await expect(page.getByRole('heading', { name: 'DNA GAZIN', exact: true })).toBeVisible()
-    // Essência (4) + Nossa História + capítulos 01–12 (12).
-    await expect(page.locator('main > section')).toHaveCount(18)
+    // Essência (4) + Nossa História + capítulos 01–11 (11).
+    await expect(page.locator('main > section')).toHaveCount(17)
     await expect(page.locator('.pillar')).toHaveCount(4)
     await expect(page.locator('#valores li')).toHaveCount(5)
     await expect(page.locator('.pillars-note')).toContainText('Pilares propostos a partir da missão, visão e valores da Gazin.')

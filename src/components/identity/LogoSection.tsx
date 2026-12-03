@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import type { Subsection } from '../../data/brandChapters'
 import {
-  constructionSteps, logoIntro, logoMeasures, slantAngle, slogan, sloganNotes, symbology, symbologyClosing,
+  constructionSteps, logoIntro, logoMeasures, slantAngle, slogan, sloganNotes,
 } from '../../data/visualIdentity'
 import { H, IdentitySection, LogoLetters, LogoVersion, ProvenanceTag, W, logoOutline, logoUrl, useInView, useMotionEnabled } from './shared'
 
@@ -109,30 +109,6 @@ function LogoConstruction() {
   </div>
 }
 
-function SymbolGlyph({ id }: { id: string }) {
-  return <svg className={`vi-symbol-glyph is-${id}`} viewBox={`-40 -40 ${W + 80} ${H + 80}`} aria-hidden="true">
-    <path d={logoOutline} />
-  </svg>
-}
-
-function Symbology() {
-  return <div className="vi-symbology">
-    <div className="vi-symbology-head" data-vi-reveal>
-      <h4 className="vi-h4">Simbologia</h4>
-    </div>
-    <ol className="vi-symbology-list">
-      {symbology.map((item, index) => <li key={item.id} className="vi-symbol" data-vi-reveal>
-        <span className="vi-symbol-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <SymbolGlyph id={item.id} />
-        <h5>{item.title}</h5>
-        <p className="vi-symbol-words">{item.words.join(' · ')}</p>
-        <p className="vi-muted">{item.text}</p>
-      </li>)}
-    </ol>
-    <p className="vi-closing" data-vi-reveal>{symbologyClosing}</p>
-  </div>
-}
-
 function SloganBlock() {
   return <div className="vi-slogan">
     <div className="vi-slogan-quote" data-vi-reveal>
@@ -159,7 +135,6 @@ export function LogoSection({ subsection }: { subsection: Subsection }) {
       <p className="vi-muted">A logomarca é composta por um retângulo, inclinado e com os cantos arredondados, na cor azul, com o nome GAZIN em tipologia branca. Acompanhe a composição em quatro etapas.</p>
     </div>
     <LogoConstruction />
-    <Symbology />
     <SloganBlock />
   </IdentitySection>
 }

@@ -2,14 +2,14 @@ import { gsap, motionConfig, reveal } from './MotionConfig'
 
 /** Chapters 04, 05, 06, 07 and 11: the lead word by word, highlighted blocks fade in. */
 export function physicalAnimations() {
-  for (const selector of ['.layout-physical', '.layout-photo', '.layout-governance', '.layout-campaigns', '.layout-digital', '.layout-internal', '.layout-sponsorships', '.layout-characters', '.layout-our-brands']) leadAndReveal(document.querySelector<HTMLElement>(selector))
+  for (const selector of ['.layout-physical', '.layout-photo', '.layout-campaigns', '.layout-digital', '.layout-internal', '.layout-sponsorships', '.layout-characters', '.layout-our-brands']) leadAndReveal(document.querySelector<HTMLElement>(selector))
 }
 function leadAndReveal(body: HTMLElement | null) {
   const leadTitle = body?.closest('.chapter')?.querySelector('.vb-lead-title')
   if (leadTitle) reveal(leadTitle, leadTitle, 0, 18, { replay: true, start: 'top 88%' })
   const lead = body?.closest('.chapter')?.querySelector('.pos-lead')
   if (lead) gsap.from(lead.querySelectorAll('.pos-word'), { opacity: .1, y: 8, duration: .7, stagger: .015, ease: motionConfig.ease, scrollTrigger: { trigger: lead, start: 'top 88%', toggleActions: 'play none none reverse' } })
-  body?.querySelectorAll<HTMLElement>('[data-cf-reveal], [data-gv-reveal], [data-cp-reveal], [data-dg-reveal], [data-in-reveal], [data-sp-reveal], [data-ch-reveal]').forEach(element => reveal(element, element, .05, 24, { replay: true, start: 'top 94%' }))
+  body?.querySelectorAll<HTMLElement>('[data-cf-reveal], [data-cp-reveal], [data-dg-reveal], [data-in-reveal], [data-sp-reveal], [data-ch-reveal]').forEach(element => reveal(element, element, .05, 24, { replay: true, start: 'top 94%' }))
 }
 
 /**

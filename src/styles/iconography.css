@@ -90,8 +90,8 @@
 .ic-panel-head p { margin-top: 4px; font-size: 11.5px; color: var(--ch-muted); }
 .ic-panel-head code { font: 500 11.5px ui-monospace, Consolas, monospace; color: var(--ch-accent); }
 .ic-panel-close { display: none; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--gazin-white); color: var(--gazin-blue); }
-.ic-preview { display: grid; place-items: center; min-height: 280px; overflow: hidden; border-radius: 16px; background: var(--bg); }
-.ic-preview svg { max-width: 100%; height: auto; transition: width .25s ease, height .25s ease; }
+.ic-preview { display: grid; place-items: center; height: 176px; overflow: hidden; border-radius: 16px; background: var(--bg); }
+.ic-preview svg { max-width: 100%; max-height: 150px; height: auto; transition: width .25s ease, height .25s ease; }
 .ic-preview.is-transparente { background: repeating-conic-gradient(#E6E9F5 0 25%, #FFFFFF 0 50%) 0 0 / 20px 20px; }
 .ic-preview.is-transparente.has-light-icon { background: repeating-conic-gradient(#1A2160 0 25%, #121848 0 50%) 0 0 / 20px 20px; }
 .ic-controls { display: grid; gap: 6px; }
@@ -106,6 +106,22 @@
 .ic-status { min-height: 18px; font-size: 12px; font-weight: 600; color: var(--gazin-blue-light); }
 .ic-status.error { color: var(--gazin-orange); }
 .ic-note { font-size: 11px; line-height: 1.5; color: var(--ch-muted); }
+/* Compact customiser: everything fits the screen height, no inner scroll bar on desktop. */
+.ic-panel { gap: 10px; padding: 16px; }
+.ic-panel .ic-controls { gap: 5px; }
+.ic-panel .ic-control-label { margin-top: 2px; }
+.ic-panel .ic-choice { flex-wrap: nowrap; gap: 4px; }
+.ic-panel .ic-choice:not(.ic-swatches) button { flex: 1 1 auto; justify-content: center; min-height: 30px; padding: 0 8px; font-size: 11.5px; white-space: nowrap; }
+.ic-panel .ic-choice.ic-swatches button { width: 28px; min-height: 28px; }
+.ic-panel .ic-choice[aria-label='Fundo'] { flex-wrap: wrap; }
+.ic-panel .ic-downloads { gap: 8px; padding-top: 10px; }
+.ic-panel .vi-download.is-primary { min-height: 42px; font-size: 13.5px; }
+.ic-panel .ic-png select, .ic-panel .ic-png .vi-download { min-height: 36px; }
+.ic-panel .ic-status:empty { min-height: 0; margin-top: -8px; }
+/* Short screens: the panel no longer fits beside the grid, so it scrolls with the page instead. */
+@media (max-height: 779px) and (min-width: 1000px) {
+  aside.ic-panel { position: relative; top: auto; max-height: none; overflow: visible; }
+}
 .ic-credit { margin-top: 24px; font-size: 12px; color: var(--ch-muted); }
 .ic-credit a { display: inline-flex; align-items: center; gap: 3px; color: var(--ch-fg); text-decoration: underline; text-underline-offset: 3px; }
 

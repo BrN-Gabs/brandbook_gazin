@@ -138,8 +138,6 @@ export const calendar = {
 export const logosZip = { path: files.zip.path, fileName: 'Logos-Campanhas-Gazin-2027.zip', sizeMB: Math.round(files.zip.bytes / 104857.6) / 10, count: files.zip.files }
 
 export const library = {
-  title: 'Biblioteca de Campanhas Gazin 2027',
-  description: 'Explore as identidades visuais das campanhas e acesse os materiais para aplicação nas peças de comunicação.',
   unavailable: 'Arquivo ainda não disponibilizado',
 }
 

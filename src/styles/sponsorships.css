@@ -118,7 +118,11 @@
 .sp-timeline button:disabled { opacity: .45; cursor: default; }
 .sp-count { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ch-accent); }
 .sp-fair-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.sp-fair-list.is-timeline { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+/* auto-fit: a month with one or two fairs fills the row instead of leaving empty columns. */
+.sp-fair-list.is-timeline { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.sp-fair-list.is-timeline .sp-fair { padding: 18px 20px; }
+.sp-fair-list.is-timeline .sp-fair-name { font-size: 21px; }
+.sp-fair-list.is-timeline .sp-fair-meta { font-size: 14.5px; }
 .sp-fair { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px; border: 1px solid var(--dg-line); border-radius: 16px; background: var(--sp-surface); transition: border-color .25s, translate .25s; }
 .sp-fair:hover { border-color: rgb(var(--gazin-blue-bright-rgb) / .6); }
 .sp-fair.has-warning { border-color: rgb(253 156 15 / .55); }

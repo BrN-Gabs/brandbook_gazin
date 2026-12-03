@@ -36,10 +36,10 @@
   },
   "sleep-on": {
     "path": "assets/nossas-marcas/sleep-on.png",
-    "width": 979,
-    "height": 524,
+    "width": 1200,
+    "height": 706,
     "page": 61,
-    "method": "vetor renderizado da página"
+    "method": "arquivo oficial fornecido pela equipe"
   },
   "mark-blank": {
     "path": "assets/nossas-marcas/mark-blank.png",

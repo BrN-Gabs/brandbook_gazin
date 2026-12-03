@@ -49,10 +49,6 @@ export function identityAnimations({ desktop }: MotionOptions) {
     })
   })
 
-  // Subnav appears once the reader enters the chapter body.
-  const subnav = chapter.querySelector<HTMLElement>('.vi-subnav')
-  if (subnav) gsap.from(subnav, { opacity: 0, y: -12, duration: .6, ease: motionConfig.ease, scrollTrigger: { trigger: chapter, start: 'top 70%', toggleActions: 'play none none reverse' } })
-
   // Images inside the chapter may change layout height once decoded.
   chapter.querySelectorAll('img').forEach(image => {
     if (!image.complete) image.addEventListener('load', () => ScrollTrigger.refresh(), { once: true })

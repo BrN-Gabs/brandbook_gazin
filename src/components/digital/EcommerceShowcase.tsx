@@ -1,11 +1,15 @@
 import { useRef, useState } from 'react'
 import { ArrowLeft, BedDouble, Refrigerator, Search, ShoppingBag, Smartphone, Sofa, Tv, WashingMachine, type LucideIcon } from 'lucide-react'
 import { digitalAssets, digitalLabels, ecommerce, type DemoProduct } from '../../data/digitalCommunication'
+import { iconColors, strokes } from '../../data/iconography'
 import { base, DemoLabel, Segmented } from './DigitalShared'
 
 type View = 'vitrine' | 'produto'
 const icons: Record<DemoProduct['icon'], LucideIcon> = { tv: Tv, refrigerator: Refrigerator, washer: WashingMachine, sofa: Sofa, smartphone: Smartphone, bed: BedDouble }
 const shots = ['is-front', 'is-side', 'is-detail']
+/** Same standard as the Iconografia library (02.9): Lucide, 24 × 24 grid, "Padrão" stroke, institutional blue, sizes from the scale. */
+const iconStroke = strokes.find(item => item.label === 'Padrão')!.value
+const iconColor = iconColors.find(item => item.id === 'institucional')!.hex
 
 /**
  * 06.4: a design guide, not a store. The showcase cards really open the product page and the
@@ -39,7 +43,7 @@ export function EcommerceShowcase() {
             <ul className="dg-shop-grid">{ecommerce.products.map(item => {
               const ItemIcon = icons[item.icon]
               return <li key={item.id}><button type="button" onClick={() => open(item.id)} aria-label={`Ver produto: ${item.name} (demonstrativo)`}>
-                <span className="dg-shop-photo"><ItemIcon strokeWidth={1.1} aria-hidden="true" /></span>
+                <span className="dg-shop-photo"><ItemIcon size={64} strokeWidth={iconStroke} color={iconColor} aria-hidden="true" /></span>
                 <span className="dg-shop-name">{item.name}</span>
                 <span className="dg-shop-price">{ecommerce.price}<small>{ecommerce.installments}</small></span>
                 <span className="dg-shop-more" aria-hidden="true">Ver produto</span>
@@ -48,8 +52,8 @@ export function EcommerceShowcase() {
           </div>
           : <div className="dg-shop-product">
             <div className="dg-shop-gallery">
-              <span className={`dg-shop-main ${shots[Number(shot)]}`} role="img" aria-label={`${product.name} · ${ecommerce.views[Number(shot)].toLowerCase()} (ilustração)`}><Icon strokeWidth={1} aria-hidden="true" /></span>
-              <Segmented className="dg-shop-thumbs" label="Imagens do produto" value={shot} onChange={setShot} options={ecommerce.views.map((name, index) => ({ id: String(index), title: name, label: <><span className={`dg-shop-thumb ${shots[index]}`}><Icon strokeWidth={1.3} aria-hidden="true" /></span><span className="pos-sr-only">{name}</span></> }))} />
+              <span className={`dg-shop-main ${shots[Number(shot)]}`} role="img" aria-label={`${product.name} · ${ecommerce.views[Number(shot)].toLowerCase()} (ilustração)`}><Icon size={128} strokeWidth={iconStroke} color={iconColor} aria-hidden="true" /></span>
+              <Segmented className="dg-shop-thumbs" label="Imagens do produto" value={shot} onChange={setShot} options={ecommerce.views.map((name, index) => ({ id: String(index), title: name, label: <><span className={`dg-shop-thumb ${shots[index]}`}><Icon size={24} strokeWidth={iconStroke} color={iconColor} aria-hidden="true" /></span><span className="pos-sr-only">{name}</span></> }))} />
             </div>
             <div className="dg-shop-details">
               <button type="button" className="dg-shop-back" onClick={back}><ArrowLeft size={14} aria-hidden="true" />Voltar à vitrine</button>

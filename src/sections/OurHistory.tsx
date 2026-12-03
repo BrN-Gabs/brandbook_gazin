@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ImageOff, MoveRight, Maximize2 } from 'lucide-react'
-import { frameLayout, historyEvents, historyIntro, historyPhoto, type HistoryEvent } from '../data/history'
+import { eventPhotos, frameLayout, historyEvents, historyIntro, type HistoryEvent } from '../data/history'
 import { HistoryViewer } from '../components/history/HistoryViewer'
 import '../styles/history.css'
 
@@ -8,13 +8,19 @@ const base = import.meta.env.BASE_URL
 const first = historyEvents[0], last = historyEvents[historyEvents.length - 1]
 
 /** Photo inside its frame, with a graceful fallback when the file is missing or fails. */
-function FramePhoto({ event, eager }: { event: HistoryEvent; eager: boolean }) {
-  const photo = historyPhoto(event.id)
+function SinglePhoto({ photo, alt, eager }: { photo: ReturnType<typeof eventPhotos>[number]['photo']; alt: string; eager: boolean }) {
   const [failed, setFailed] = useState(false)
   if (!photo || failed) return <span className="history-photo-missing"><ImageOff size={22} aria-hidden="true" /><span>Fotografia indisponível</span></span>
   // Size fixed by the photo's proportion before it loads: no layout shift while the rail moves.
-  return <img src={`${base}${photo.small}`} width={photo.width} height={photo.height} alt={event.alt} style={{ '--ratio': photo.width / photo.height } as CSSProperties}
+  return <img src={`${base}${photo.small}`} width={photo.width} height={photo.height} alt={alt} style={{ '--ratio': photo.width / photo.height } as CSSProperties}
     loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} onError={() => setFailed(true)} onLoad={() => window.dispatchEvent(new Event('history:media'))} />
+}
+
+/** One photo, or several side by side in the same frame (same-year events grouped). */
+function FramePhoto({ event, eager }: { event: HistoryEvent; eager: boolean }) {
+  const items = eventPhotos(event)
+  if (items.length === 1) return <SinglePhoto photo={items[0].photo} alt={items[0].alt} eager={eager} />
+  return <span className="history-pair">{items.map(item => <SinglePhoto key={item.id} photo={item.photo} alt={item.alt} eager={eager} />)}</span>
 }
 
 /** Smooth curve through the centre of every frame (redrawn when the layout changes). */

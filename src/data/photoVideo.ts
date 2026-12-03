@@ -54,6 +54,8 @@ export const style = {
   ] satisfies Topic[],
   gallery: [photos.green, photos.navy, photos.white],
   recommended: ['Atendimento de vendedor a cliente.', 'Famílias em ambientes residenciais.', 'Pessoas utilizando produtos.', 'Colaboradores em situações cotidianas.', 'Interações positivas dentro das lojas.'],
+  /** Perguntas rápidas para escolher ou aprovar uma fotografia (proposta editorial). */
+  questions: ['A cena parece real e espontânea?', 'As pessoas demonstram emoção genuína?', 'O produto aparece em uso, dentro de um contexto?', 'A luz é natural e agradável?', 'Há espaço para aplicar textos e a marca?'],
   avoid: ['Sorrisos excessivamente artificiais.', 'Expressões exageradas.', 'Poses rígidas.', 'Ambientes visualmente poluídos.', 'Pessoas com aparência excessivamente retocada.', 'Elementos gráficos artificiais incorporados às fotografias.', 'Logotipos distorcidos ou inventados.'],
 }
 
@@ -90,6 +92,8 @@ export const lighting = {
     { title: 'Ambientes', text: 'Manter uma atmosfera clara, acolhedora e profissional.' },
   ] satisfies Topic[],
   treatment: ['Correção de exposição', 'Ajuste de contraste', 'Balanço de branco', 'Correção de cor', 'Nitidez', 'Ajustes sutis de saturação'],
+  /** Conferência final antes de publicar (proposta editorial). */
+  review: ['Tons de pele naturais, sem aspecto alaranjado ou acinzentado.', 'Cores dos produtos fiéis ao produto real.', 'Brancos limpos, sem dominante azul ou amarela.', 'Detalhes preservados nas áreas claras e escuras.', 'Nitidez natural, sem halos nas bordas.'],
   avoid: ['Saturação exagerada.', 'HDR artificial.', 'Filtros intensos.', 'Pele excessivamente suavizada.', 'Alterações irreais nas cores dos produtos.', 'Sombras artificiais exageradas.', 'Iluminação azul excessiva sobre pessoas.'],
   comparison: {
     before: photos.before,

@@ -44,6 +44,8 @@
 /* GI.A panels use the platform background (#141617), so the wordmark crop blends in. */
 .ch-duo-gia { background: radial-gradient(ellipse 55% 45% at 50% 30%, rgb(65 105 254 / .22), transparent 70%), #141617; }
 .ch-duo-teo .ch-teo-img { width: min(80%, 360px); }
+.ch-duo-gia .ch-gia-mark { width: 100%; padding: 0; }
+.ch-duo-gia .ch-gia-img { width: min(80%, 360px); }
 .ch-duo-name { display: grid; justify-items: center; gap: 2px; margin-top: 12px; }
 .ch-duo-name b { font: 800 30px/1 var(--font-display); letter-spacing: .02em; }
 .ch-duo-name small { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gazin-blue-light); }
@@ -52,18 +54,11 @@
 .ch-meet-detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 14px 32px; align-items: start; }
 .ch-meet-detail .ch-lead, .ch-meet-detail .ch-tags { grid-column: 1; }
 .ch-meet-detail > div { grid-column: 2; grid-row: 1 / span 3; }
-.motion-enabled .ch-meet-detail, .motion-enabled .ch-scene, .motion-enabled .ch-feature-demo, .motion-enabled .ch-assets { animation: ch-in .45s ease both; }
+.motion-enabled .ch-meet-detail, .motion-enabled .ch-scene, .motion-enabled .ch-feature-demo { animation: ch-in .45s ease both; }
 @keyframes ch-in { from { opacity: 0; translate: 0 10px; } }
 
-/* GI.A mark: avatar crop + network */
+/* GI.A mark */
 .ch-gia-mark { position: relative; display: grid; justify-items: center; gap: 14px; width: min(100%, 380px); padding: 20px 0; }
-.ch-gia-network { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ch-gia-network line { stroke: rgb(var(--gazin-blue-bright-rgb) / .55); stroke-width: 1.4; stroke-dasharray: 220; }
-.ch-gia-network circle { fill: #8FB0FF; }
-.motion-enabled .ch-gia-network line { animation: ch-draw 1.4s calc(var(--i) * .12s) ease both; }
-.motion-enabled .ch-gia-network circle { animation: ch-pulse 2.6s calc(var(--i) * .3s) ease-in-out infinite alternate; }
-@keyframes ch-draw { from { stroke-dashoffset: 220; } }
-@keyframes ch-pulse { to { opacity: .35; } }
 .ch-gia-avatar { position: relative; width: 150px; height: 150px; border-radius: 50%; box-shadow: 0 0 0 6px rgb(var(--gazin-blue-bright-rgb) / .2), 0 0 40px rgb(var(--gazin-blue-bright-rgb) / .5); }
 .ch-gia-wordmark { position: relative; width: 170px; height: auto; border-radius: 6px; }
 .motion-enabled .ch-gia-avatar { animation: ch-in .7s .6s ease both; }
@@ -135,19 +130,6 @@
 .ch-verdict.is-do svg { color: var(--gazin-green); } .ch-verdict.is-dont svg { color: var(--gazin-orange); }
 
 /* 05 · library */
-.ch-library { display: grid; gap: 16px; }
-.ch-library header h4 { font: 800 clamp(22px, 2.2vw, 30px)/1.1 var(--font-display); letter-spacing: -.03em; color: var(--ch-fg); }
-.ch-library header p { margin-top: 6px; font-size: 14.5px; color: var(--ch-muted); }
-.ch-library-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.ch-assets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.ch-asset { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 12px 12px 16px; border: 1px solid var(--dg-line); border-radius: 18px; background: var(--ch-surface); }
-.ch-asset-preview { display: grid; place-items: center; height: 210px; padding: 12px; overflow: hidden; border-radius: 12px; background: repeating-conic-gradient(#E6E9F5 0 25%, #FFFFFF 0 50%) 0 0 / 18px 18px; }
-.ch-asset-preview.is-gia { background: #1e1f24; }
-.ch-asset-preview img { max-width: 100%; max-height: 186px; width: auto; height: auto; object-fit: contain; }
-.ch-asset-info { display: grid; gap: 3px; padding-inline: 4px; }
-.ch-asset-info b { font: 600 15px var(--font-display); color: var(--ch-fg); }
-.ch-asset-info small { font-size: 11.5px; color: var(--ch-muted); }
-.ch-asset .vi-download { justify-self: start; margin-left: 4px; }
 
 @media (max-width: 1100px) {
   .ch-teo-hero, .ch-gia-hero, .ch-gia-features, .ch-meet-detail { grid-template-columns: minmax(0, 1fr); }
@@ -160,7 +142,6 @@
   .ch-scene-teo { grid-row: auto; width: 60%; justify-self: center; order: 3; }
   .ch-compare-stage { min-height: 280px; }
   .ch-compare-context { font-size: 13px; }
-  .ch-library-bar .vi-download { width: 100%; justify-content: center; }
 }
 html:not(.motion-enabled) .ch-duo > button, html:not(.motion-enabled) .ch-compare-teo, html:not(.motion-enabled) .ch-compare-gia { transition: none; }
 
@@ -171,27 +152,30 @@ html:not(.motion-enabled) .ch-duo > button, html:not(.motion-enabled) .ch-compar
 .ch-gia-mark.is-full .ch-gia-img { width: auto; max-width: 100%; height: 440px; object-fit: contain; filter: none; }
 .motion-enabled .ch-gia-img { animation: ch-in .8s .5s ease both; }
 .ch-pose-block { display: grid; gap: 12px; }
-.ch-poses { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
+.ch-pose-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.ch-pose-main { display: grid; gap: 10px; }
+.ch-pose-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.ch-pose-file small { font-size: 11.5px; color: var(--ch-muted); }
+.ch-poses { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: stretch; }
 .ch-pose-stage { display: grid; place-items: center; gap: 8px; margin: 0; height: 520px; padding: 16px; border-radius: 22px; overflow: hidden; }
 .ch-pose-stage.is-black { background: #000; box-shadow: inset 0 0 0 1px rgb(var(--gazin-white-rgb) / .12); }
 .ch-pose-stage.is-clear { background: radial-gradient(ellipse 60% 60% at 50% 45%, rgb(var(--gazin-blue-bright-rgb) / .35), transparent 70%), #0c1235; }
 .ch-pose-stage img { width: auto; max-width: 100%; height: 440px; object-fit: contain; }
 .motion-enabled .ch-pose-stage img { animation: ch-in .45s ease both; }
 .ch-pose-stage figcaption { font: 700 15px var(--font-display); color: var(--gazin-white); }
-.ch-pose-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-.ch-pose-list button { display: grid; gap: 4px; justify-items: center; padding: 6px 6px 8px; border: 2px solid transparent; border-radius: 14px; background: #0c1235; color: var(--ch-muted); font: 600 11px/1.25 var(--font-sans); text-align: center; cursor: pointer; transition: border-color .25s, translate .25s; }
+/* Three columns of larger thumbnails: the list fills the height of the large pose beside it. */
+.ch-pose-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+.ch-pose-list button { display: grid; gap: 6px; justify-items: center; align-content: center; padding: 10px 8px 12px; border: 2px solid transparent; border-radius: 14px; background: #0c1235; color: var(--ch-muted); font: 600 13px/1.25 var(--font-sans); text-align: center; cursor: pointer; transition: border-color .25s, translate .25s; }
 .ch-pose-list button.is-black { background: #000; }
 .ch-pose-list button:hover { translate: 0 -2px; color: var(--ch-fg); }
 .ch-pose-list button[aria-checked='true'] { border-color: var(--gazin-blue-bright); color: var(--ch-fg); }
-.ch-pose-list img { display: block; width: 100%; height: 120px; object-fit: contain; }
+.ch-pose-list img { display: block; width: 100%; height: 132px; object-fit: contain; }
 .ch-apps.is-compact { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.ch-asset-preview.is-black { background: #000; }
-.ch-asset-preview.is-clear { background: repeating-conic-gradient(#E6E9F5 0 25%, #FFFFFF 0 50%) 0 0 / 18px 18px; }
-.ch-asset-preview.is-ui { background: #1e1f24; }
 @media (max-width: 767px) {
   .ch-poses { grid-template-columns: minmax(0, 1fr); }
   .ch-pose-stage { height: 400px; } .ch-pose-stage img { height: 330px; }
-  .ch-pose-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ch-pose-list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .ch-pose-list img { height: 110px; }
   .ch-scene-teo { height: 300px; width: auto; }
   .ch-gia-mark.is-full .ch-gia-img { height: 340px; }
 }

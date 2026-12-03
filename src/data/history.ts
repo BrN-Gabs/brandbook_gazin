@@ -1,6 +1,7 @@
 // Nossa História — linha do tempo da Gazin (Essência).
 //
-// Fonte: "Linha do Tempo Gazin.pdf" (págs. 2–6). Fotografias: pasta "Imagens Linha do Tempo",
+// Fonte: "Linha do Tempo Gazin.pdf" (págs. 2–6); de 2023 a 2026, pasta "FOTOS LINHA TEMPO".
+// Fotografias: pastas "Imagens Linha do Tempo" e "FOTOS LINHA TEMPO",
 // importadas por scripts/import-history-photos.mjs (associação foto → acontecimento no script).
 //
 // Para adicionar um marco: inclua um objeto em `historyEvents` (ordem cronológica), coloque a
@@ -19,6 +20,8 @@ export type HistoryEvent = {
   source: string
   /** Observação interna para validação (não exibida). */
   note?: string
+  /** Vários acontecimentos do mesmo ano num só quadro: fotografias (ids de historyPhotos) lado a lado. */
+  photos?: { id: string; alt: string }[]
 }
 
 export const historyIntro = {
@@ -55,7 +58,14 @@ export const historyEvents: HistoryEvent[] = [
   { id: '2020-55-anos', year: 2020, title: '55 anos, 55 SUVs', description: 'Lançamento da campanha “55 anos, 55 SUVs”.', alt: 'Carreta com a campanha 55 anos, 55 SUVs estampada', source: pdf(5) },
   { id: '2021-filial-300', year: 2021, title: 'A 300ª filial', description: 'Inauguração da filial de número 300, no Shopping de Porto Velho.', alt: 'Interior de loja com eletrodomésticos e balões azuis e brancos', source: pdf(6) },
   { id: '2022-gilmar', year: 2022, title: 'Terceiro presidente', description: 'Gilmar Alves de Oliveira assume como terceiro presidente da história do Grupo Gazin.', alt: 'Retrato de Gilmar Alves de Oliveira sorrindo, com a bandeira do Brasil ao fundo', source: pdf(6) },
-  { id: '2023-encontro-fornecedores', year: 2023, title: 'Encontro de Fornecedores', description: 'Realização do primeiro Encontro de Fornecedores na matriz, em Douradina, Paraná.', alt: 'Auditório lotado diante de um palco com telão', source: pdf(6) },
+  { id: '2023-gazinbank', year: 2023, title: 'GazinBank', description: 'Inauguração do banco digital da Gazin, o GazinBank.', alt: 'Fachada branca com as logomarcas Gazin e Gazin Bank, entrada com colunas e um busto em pedestal à frente', source: 'Pasta "FOTOS LINHA TEMPO"' },
+  { id: '2024-araguatins', year: 2024, title: 'Complexo Industrial de Araguatins', description: 'Inauguração do Complexo Industrial de Araguatins, no Tocantins.', alt: 'Vista aérea de galpões azuis às margens de uma rodovia, com um caminhão Gazin passando', source: 'Pasta "FOTOS LINHA TEMPO"' },
+  { id: '2025-faturamento', year: 2025, title: 'Marca histórica', description: 'O Grupo Gazin ultrapassa R$ 11 bilhões de faturamento e R$ 1 bilhão de lucro líquido.', alt: 'Homem de camisa azul com microfone e braços erguidos diante de uma multidão de colaboradores, sob chuva de confetes', source: 'Pasta "FOTOS LINHA TEMPO"' },
+  { id: '2026-novas-unidades', year: 2026, title: 'Nova indústria e novo Centro de Distribuição', description: 'Inaugurada a nova indústria de colchões de Patos de Minas, em Minas Gerais, e o novo Centro de Distribuição de Vera, em Mato Grosso.', alt: 'Duas fotografias: galpões da indústria de Patos de Minas e Centro de Distribuição de Vera', source: 'Pasta "FOTOS LINHA TEMPO"',
+    photos: [
+      { id: '2026-patos-de-minas', alt: 'Patos de Minas: dois grandes galpões azuis frente a frente, com pátio de piso sextavado e caminhão Gazin Log' },
+      { id: '2026-vera', alt: 'Vera: galpão azul com docas numeradas e caminhões Gazin Log estacionados' },
+    ] },
 ]
 
 /**
@@ -65,7 +75,6 @@ export const historyEvents: HistoryEvent[] = [
 export const pendingHistoryEvents = [
   { id: 'lojas-radisco', title: 'Lojas Radisco', description: 'O Grupo Gazin anexa as Lojas Radisco como novo negócio.' },
   { id: 'varejo-experience', title: 'Varejo Experience', description: 'Primeiro evento organizado pela Gazin com diversos palestrantes, para discutir o varejo.' },
-  { id: 'gazin-bank', title: 'GazinBank', description: 'A Gazin lança seu banco exclusivo, o GazinBank.' },
   { id: 'instituto-mario-gazin', title: 'Instituto Mário Gazin', description: 'Como patrimônio histórico do Grupo, surge o Instituto Mário Gazin.' },
   { id: 'campanha-copa', title: 'Campanha da Copa', description: 'Campanha “Todo Dia é Dia de Hexa”. Não destacada na experiência principal.' },
 ] as const
@@ -88,3 +97,7 @@ export const historyPhoto = (id: string) => {
   const photo = photos[id]
   return photo ? { ...photo, small: `assets/historia/${id}-900.jpg`, large: `assets/historia/${id}-1800.jpg` } : undefined
 }
+
+/** Fotografias de um acontecimento (uma, ou várias quando `photos` existe). */
+export const eventPhotos = (event: HistoryEvent) =>
+  (event.photos ?? [{ id: event.id, alt: event.alt }]).map(item => ({ id: item.id, alt: item.alt, photo: historyPhoto(item.id) }))

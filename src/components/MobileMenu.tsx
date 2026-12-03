@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { brandContent as content } from '../data/brandContent'
 import type { SectionId } from '../data/brandContent'
+import { isSectionVisible } from '../data/features'
 
 type Props = { active: SectionId; onClose: () => void; onNavigate: () => void }
 
@@ -41,7 +42,7 @@ export function MobileMenu({ active, onClose, onNavigate }: Props) {
         className="mobile-navigation" onClick={event => event.stopPropagation()}
         initial={{ y: reduced ? 0 : -12 }} animate={{ y: 0 }} exit={{ y: reduced ? 0 : -12 }}>
         <span className="eyebrow">{content.meta.guide}</span>
-        {content.navigation.map((item, index) => (
+        {content.navigation.filter(item => isSectionVisible(item.id)).map((item, index) => (
           <a key={item.id} href={`#${item.id}`} onClick={onNavigate}
             aria-current={active === item.id ? 'location' : undefined}>
             <span className="mobile-number">0{index + 1}</span>

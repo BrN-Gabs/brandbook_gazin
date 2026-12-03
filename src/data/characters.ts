@@ -103,9 +103,8 @@ export const guidelines = {
   },
 }
 
+/** Downloads now live in each character's "Poses e expressões" gallery. */
 export const library = {
-  title: 'Biblioteca de Personagens Gazin',
-  text: 'Consulte os personagens e acesse os arquivos oficiais para utilização nos materiais de comunicação.',
   pending: {
     teo: [] as string[],
     gia: ['Logo GI.A em arquivo vetorial', 'Materiais de apresentação'],

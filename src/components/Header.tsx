@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { brandContent as content } from '../data/brandContent'
 import type { SectionId } from '../data/brandContent'
+import { isSectionVisible } from '../data/features'
 import { MobileMenu } from './MobileMenu'
 
 export function Header() {
@@ -42,7 +43,7 @@ export function Header() {
         <span className="header-divider" aria-hidden="true" />
         <span className="header-label">{content.meta.guide}</span>
         <nav className="desktop-navigation" aria-label={content.accessibility.mainNavigation}>
-          {content.navigation.map(item => <a href={`#${item.id}`} key={item.id} aria-current={active === item.id ? 'location' : undefined}>{item.label}</a>)}
+          {content.navigation.filter(item => isSectionVisible(item.id)).map(item => <a href={`#${item.id}`} key={item.id} aria-current={active === item.id ? 'location' : undefined}>{item.label}</a>)}
         </nav>
         <button id="menu-toggle" className="menu-toggle" type="button" aria-expanded={open}
           aria-controls={open ? 'mobile-navigation' : undefined}

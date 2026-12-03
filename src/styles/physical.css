@@ -12,7 +12,12 @@
 .chapter-body.layout-physical > .subsection.is-signage { grid-column: span 4; }
 /* Split cards: title, text and guidelines on the left; photos and diagrams on the right. */
 .chapter-body.layout-physical > .subsection.is-split { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-rows: auto auto 1fr; grid-template-areas: 'head content' 'text content' 'side content'; column-gap: clamp(24px, 3.4vw, 56px); row-gap: 16px; }
-.chapter-body.layout-physical > .subsection.is-signage.is-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.chapter-body.layout-physical > .subsection.is-signage.is-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.is-signage .cf-guidelines li { font-size: 15px; }
+.is-signage .cf-guidelines li b { font-size: 16px; }
+.is-facade .subsection-text { display: grid; gap: 18px; }
+.is-facade .cf-technical { font-size: 15px; }
+.is-facade .cf-technical b { font-size: 16px; }
 .layout-physical .is-split .subsection-head { grid-area: head; }
 .layout-physical .is-split .subsection-text { grid-area: text; align-self: start; }
 .layout-physical .is-split .cf-side { grid-area: side; align-self: start; display: grid; gap: 22px; min-width: 0; padding-top: 6px; }
@@ -22,7 +27,7 @@
 .is-facade .cf-guidelines ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
 .is-facade .cf-guidelines li { grid-template-columns: minmax(0, 1fr); align-content: start; border-bottom: 0; padding: 16px 0 4px; }
 .layout-physical .is-split .cf-content { grid-area: content; align-self: start; }
-.layout-physical .subsection-text { font-size: 15px; line-height: 1.75; }
+.layout-physical .subsection-text { font-size: 16.5px; line-height: 1.75; }
 .cf-content { display: grid; gap: 22px; min-width: 0; }
 
 .cf-kicker { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ch-accent); }
@@ -92,7 +97,8 @@
 /* 07.4 uniform: the original file is small (427 px), so it is shown small, on a light plate. */
 .cf-uniform { display: grid; gap: 8px; margin: 0; font-size: 12px; font-weight: 600; color: var(--ch-fg); }
 .cf-uniform-frame { display: grid; place-items: center; padding: 20px; border-radius: 16px; background: radial-gradient(ellipse at 50% 40%, var(--gazin-white), var(--gazin-blue-light)); }
-.cf-uniform-frame .cf-photo { width: auto; max-width: min(100%, 427px); background: none; }
+.cf-uniform-frame .cf-photo { width: auto; max-width: min(100%, 427px); max-height: 190px; background: none; }
+.cf-uniform-frame { padding: 14px; }
 
 /* 07.5 plates and technical note */
 .cf-plates { display: grid; gap: 8px; margin: 0; font-size: 12px; font-weight: 600; color: var(--ch-fg); }

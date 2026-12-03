@@ -21,7 +21,6 @@ const show = async (page: Page, selector: string) => {
   await page.locator(selector).first().evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }))
   await page.waitForTimeout(900)
 }
-const library = (page: Page) => page.locator('.cp-library')
 
 test.beforeAll(async () => { await mkdir(shots, { recursive: true }) })
 
@@ -67,7 +66,7 @@ test.describe('Desktop com movimento', () => {
     // Only the logo (cropped from the calendar art), not the whole page with its text box.
     await expect(supplier.locator('.cp-supplier-art')).toHaveAttribute('src', /hoje-e-dia-d-logo\.webp$/)
     await expect(page.locator('#campanhas-2')).not.toContainText(supplierCampaign.name)
-    await expect(page.locator('.cp-library')).not.toContainText(supplierCampaign.name)
+    await expect(page.locator('#campanhas-2')).not.toContainText(supplierCampaign.name)
     await show(page, '.cp-supplier')
     await page.screenshot({ path: `${shots}/fornecedores.png` })
     // Every demo piece carries the official Gazin logo, below the campaign logo, overlapping
@@ -97,44 +96,25 @@ test.describe('Desktop com movimento', () => {
     expect(errors).toEqual([])
   })
 
-  test('biblioteca: pesquisa, filtros, visualizador e logos sem distorção', async ({ page }) => {
+  test('07.2: logos abrem o visualizador com download (sem biblioteca separada)', async ({ page }) => {
     const errors = errorsOf(page)
     await page.goto('/')
     await skipOpening(page)
     await ready(page)
-    await show(page, '.cp-library')
-    const grid = library(page).locator('.cp-grid > li')
-    await expect(grid).toHaveCount(campaigns.length)
-    await page.screenshot({ path: `${shots}/biblioteca.png` })
+    await expect(page.locator('.cp-library, .cp-grid')).toHaveCount(0)
+    await show(page, '#campanhas-2')
+    const promo = page.locator('#campanhas-2')
     // Logos keep their proportions (rendered ratio = original ratio).
-    for (const item of await grid.locator('.cp-logo').all()) {
-      await item.evaluate(image => image.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    for (const item of await promo.locator('.cp-recurring img, .cp-months img').all()) {
       await expect.poll(() => item.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-      const [natural, rendered] = await item.evaluate(image => { const img = image as HTMLImageElement; const r = img.getBoundingClientRect(); return [img.naturalWidth / img.naturalHeight, r.width / r.height] })
+      const [natural, rendered, fit] = await item.evaluate(image => { const img = image as HTMLImageElement; const r = img.getBoundingClientRect(); return [img.naturalWidth / img.naturalHeight, r.width / r.height, getComputedStyle(img).objectFit] as const })
+      if (fit === 'contain' || fit === 'scale-down') continue
       expect(Math.abs(natural - rendered)).toBeLessThan(.03)
     }
-    // Search (accent-insensitive)
-    await library(page).getByRole('searchbox').fill('verao')
-    await expect(grid).toHaveCount(1)
-    await expect(grid.first()).toContainText('Verão é na Gazin')
-    await library(page).getByRole('searchbox').fill('')
-    // Filters
-    await library(page).getByRole('radio', { name: 'Recorrentes' }).click()
-    await expect(grid).toHaveCount(campaigns.filter(campaign => campaign.kind === 'recorrente').length)
-    await library(page).getByRole('radio', { name: 'Institucionais' }).click()
-    await expect(grid).toHaveCount(1)
-    await library(page).getByRole('radio', { name: 'Todas' }).click()
-    await library(page).getByRole('combobox', { name: 'Mês' }).selectOption('8')
-    await expect(grid).toHaveCount(4)
-    await library(page).getByRole('combobox', { name: 'Mês' }).selectOption('')
-    // Every campaign now has its file: "Sem arquivo" shows the empty state, which resets the filters.
-    await library(page).getByRole('combobox', { name: 'Formato' }).selectOption('none')
-    await expect(grid).toHaveCount(0)
-    await library(page).getByRole('button', { name: 'Limpar filtros' }).click()
-    await expect(grid).toHaveCount(campaigns.length)
+    await expect(promo.getByRole('link', { name: /Baixar todas as logos 2027/ })).toHaveAttribute('download', logosZip.fileName)
     // Viewer opens, shows period and download, closes with Escape and returns focus.
-    const card = grid.filter({ hasText: 'Black Friday Show' })
-    await card.getByRole('button', { name: 'Visualizar' }).click()
+    const trigger = promo.getByRole('button', { name: /^Black Friday Show · Novembro/ })
+    await trigger.click()
     const viewer = page.getByRole('dialog', { name: 'Black Friday Show' })
     await expect(viewer).toBeVisible()
     // Centred on screen on both axes (after the short opening animation).
@@ -150,7 +130,7 @@ test.describe('Desktop com movimento', () => {
     await page.screenshot({ path: `${shots}/visualizador.png` })
     await page.keyboard.press('Escape')
     await expect(viewer).toBeHidden()
-    await expect(card.getByRole('button', { name: 'Visualizar' })).toBeFocused()
+    await expect(trigger).toBeFocused()
     // 05.1 shows the official 61 anos logo with its download; details open the panel.
     await expect(page.locator('#campanhas-1').getByRole('link', { name: /Baixar logo 61 anos Gazin/ })).toHaveAttribute('download', 'Logo 61 anos.png')
     await page.locator('#campanhas-1').getByRole('button', { name: 'Ver detalhes', exact: true }).click()
@@ -171,11 +151,11 @@ test.describe('Desktop com movimento', () => {
 test('downloads: logos individuais, ZIP e calendário integral', async ({ page, request }) => {
   await page.goto('/')
   await skipOpening(page)
-  // Every individual download link points to an existing original PNG.
-  const links = page.locator('.cp-library a[download][type="image/png"]')
-  await expect(links).toHaveCount(29)
-  for (const link of await links.all()) {
-    const response = await request.get((await link.getAttribute('href'))!)
+  // Every campaign logo (downloaded from the details panel opened in 07.2) is an existing original PNG.
+  const logos = campaigns.filter(campaign => logoOf(campaign.id))
+  expect(logos).toHaveLength(29)
+  for (const campaign of logos) {
+    const response = await request.get(encodeURI(logoOf(campaign.id)!.path))
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toContain('image/png')
   }
@@ -213,7 +193,7 @@ test('downloads: logos individuais, ZIP e calendário integral', async ({ page, 
 test.describe('Celular', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
-  test('biblioteca em duas colunas, filtros e visualizador ao toque, sem rolagem lateral', async ({ page }) => {
+  test('07.2 e visualizador ao toque, sem rolagem lateral', async ({ page }) => {
     const errors = errorsOf(page)
     await page.goto('/')
     await skipOpening(page)
@@ -221,10 +201,8 @@ test.describe('Celular', () => {
       await show(page, `#${id}`)
       await page.screenshot({ path: `${shots}/mobile-${id}.png` })
     }
-    await show(page, '.cp-library')
-    await page.screenshot({ path: `${shots}/mobile-biblioteca.png` })
-    await library(page).getByRole('radio', { name: 'Recorrentes' }).tap()
-    await library(page).locator('.cp-grid > li').first().getByRole('button', { name: 'Visualizar' }).tap()
+    await show(page, '#campanhas-2')
+    await page.locator('#campanhas-2 .cp-recurring button').first().tap()
     await expect(page.getByRole('dialog')).toBeVisible()
     await page.screenshot({ path: `${shots}/mobile-visualizador.png` })
     await page.getByRole('button', { name: 'Fechar detalhes da campanha' }).tap()

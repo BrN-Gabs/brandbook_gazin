@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { skipOpening } from './helpers'
+import { features } from '../src/data/features'
 import { mkdir } from 'node:fs/promises'
 
 async function settle(page: Page) {
@@ -58,7 +59,7 @@ test.describe('Narrativa com movimento habilitado', () => {
     await page.goto('/')
     await skipOpening(page)
     await expect(page.locator('html')).toHaveClass(/motion-enabled/)
-    await expect(page.locator('.pin-spacer')).toHaveCount(3) // Missão, Nossa História e Árvore
+    await expect(page.locator('.pin-spacer')).toHaveCount(features.successTree ? 3 : 2) // Missão, Nossa História e (se ativa) Árvore
     const top = await page.locator('.mission').evaluate(el => el.getBoundingClientRect().top + scrollY)
     await scrollTo(page, top + 310)
     const first = Number(await page.locator('.mission-word').first().evaluate(el => getComputedStyle(el).opacity))
@@ -75,7 +76,7 @@ test.describe('Narrativa com movimento habilitado', () => {
     await expect(page.locator('.vision .purpose-line-content').last()).toHaveCSS('opacity', '1')
     await expect(page.locator('.value-label').last()).toHaveCSS('opacity', '1')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await expect(page.locator('.pin-spacer')).toHaveCount(3)
+    await expect(page.locator('.pin-spacer')).toHaveCount(features.successTree ? 3 : 2)
     await page.setViewportSize({ width: 390, height: 844 })
     await expect(page.locator('.pin-spacer')).toHaveCount(0)
     await expect(page.locator('html')).not.toHaveClass(/lenis/)
@@ -143,7 +144,7 @@ test.describe('Narrativa com movimento habilitado', () => {
     await skipOpening(page)
     await expect(page.locator('html')).toHaveClass(/motion-enabled/)
     await expect(page.locator('html')).not.toHaveClass(/lenis/)
-    await expect(page.locator('.pin-spacer')).toHaveCount(2) // Nossa História (wheel) and the tree formation
+    await expect(page.locator('.pin-spacer')).toHaveCount(features.successTree ? 2 : 1) // Nossa História (wheel) and, when shown, the tree formation
     await page.locator('.vision').scrollIntoViewIfNeeded()
     await settle(page)
     await expect(page.locator('.mission-word').last()).toHaveCSS('opacity', '1')

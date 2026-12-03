@@ -10,7 +10,8 @@
 /* 05.2 wider so each month fits on one line; 05.1 narrower and taller: both end together. */
 .layout-mosaic.layout-campaigns > .subsection.is-institutional { grid-column: span 5; }
 .layout-mosaic.layout-campaigns > .subsection.is-promotional { grid-column: span 7; }
-.layout-mosaic.layout-campaigns > .subsection.is-creative, .layout-mosaic.layout-campaigns > .subsection.is-hierarchy { grid-column: span 6; }
+/* 07.3 and 07.4 take the full width: piece | explanation | rules, with no empty column. */
+.layout-mosaic.layout-campaigns > .subsection.is-creative, .layout-mosaic.layout-campaigns > .subsection.is-hierarchy { grid-column: 1 / -1; }
 .layout-mosaic.layout-campaigns > .subsection.is-standard { grid-column: 1 / -1; }
 .layout-campaigns .subsection:hover { translate: none; }
 .layout-campaigns .subsection-text { font-size: 14.5px; line-height: 1.7; }
@@ -61,6 +62,7 @@
 
 /* 05.2 overview */
 .cp-promo { display: grid; gap: 18px; }
+.cp-promo-zip { justify-self: start; }
 .cp-recurring { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
 .cp-recurring button { display: grid; justify-items: center; gap: 6px; width: 100%; height: 100%; padding: 10px 6px; border: 1px solid var(--cp-line); border-radius: 14px; background: var(--cp-surface); color: var(--ch-fg); font: 600 11px/1.2 var(--font-sans); text-align: center; transition: border-color .25s, translate .25s; }
 .cp-recurring button:hover { border-color: var(--gazin-white); translate: 0 -2px; }
@@ -113,9 +115,9 @@
 .cp-piece.has-legibilidade .cp-piece-price { font-size: clamp(5px, 2.4cqi, 8px); opacity: .35; }
 .cp-piece.has-legibilidade .cp-piece-price small { font-size: 5px; }
 
-.cp-creative, .cp-hierarchy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-/* The piece follows the reader while the explanation column scrolls (no empty column). */
-.cp-creative-stage, .cp-hierarchy-stage { position: sticky; top: 90px; }
+.cp-creative, .cp-hierarchy { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px clamp(20px, 2.6vw, 36px); align-items: start; }
+.cp-creative-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cp-hierarchy-aside { display: grid; gap: 14px; align-content: start; }
 .cp-brand-rule { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; padding: 14px 16px; border-radius: 14px; background: rgb(var(--gazin-white-rgb) / .1); box-shadow: inset 0 0 0 1px rgb(var(--gazin-white-rgb) / .3); }
 .cp-brand-rule img { width: 120px; height: auto; }
 .cp-brand-rule p { display: grid; gap: 2px; font-size: 13px; line-height: 1.5; color: var(--ch-muted); }
@@ -160,38 +162,12 @@
 .cp-calendar { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(22px, 3vw, 44px); align-items: center; padding: clamp(22px, 3vw, 38px); border-radius: 24px; background: linear-gradient(150deg, var(--gazin-navy), var(--gazin-blue)); box-shadow: inset 0 0 0 1px rgb(var(--gazin-white-rgb) / .18); color: var(--gazin-white); }
 .cp-calendar-cover { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .8); }
 .cp-calendar-body { display: grid; gap: 12px; justify-items: start; }
-.cp-calendar h3, .cp-library-head h3 { font: 800 clamp(26px, 2.8vw, 40px)/1.05 var(--font-display); letter-spacing: -.035em; }
+.cp-calendar h3 { font: 800 clamp(26px, 2.8vw, 40px)/1.05 var(--font-display); letter-spacing: -.035em; }
 .cp-calendar-body > p { max-width: 560px; font-size: 15px; line-height: 1.65; color: var(--gazin-blue-light); }
 .cp-calendar-meta { font-size: 12px !important; font-weight: 600; letter-spacing: .04em; color: var(--gazin-blue-tint) !important; }
 .cp-calendar-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
 /* Library */
-.cp-library { grid-column: 1 / -1; display: grid; gap: 18px; padding: clamp(22px, 3vw, 38px); border-radius: 24px; background: rgb(var(--gazin-navy-rgb) / .5); box-shadow: inset 0 0 0 1px rgb(var(--gazin-white-rgb) / .14); }
-.cp-library-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; }
-.cp-library-head > div { display: grid; gap: 8px; max-width: 640px; }
-.cp-library-head p:last-child { font-size: 15px; line-height: 1.6; color: var(--ch-muted); }
-.cp-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px; border-radius: 16px; background: rgb(var(--gazin-white-rgb) / .06); }
-.cp-search { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; min-height: 42px; padding: 0 14px; border-radius: 99px; background: var(--gazin-white); color: var(--gazin-blue); }
-.cp-search input { width: 100%; border: 0; outline: 0; background: none; color: var(--gazin-gray-dark); font: 500 14px var(--font-sans); }
-.cp-search:focus-within { outline: 2px solid var(--gazin-white); outline-offset: 3px; }
-.cp-select { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gazin-blue-light); }
-.cp-select select { min-height: 38px; padding: 0 10px; border: 1px solid var(--cp-line); border-radius: 10px; background: var(--gazin-navy); color: var(--gazin-white); font: 500 13px var(--font-sans); text-transform: none; letter-spacing: 0; }
-.cp-count { font-size: 12px; font-weight: 600; color: var(--gazin-blue-light); }
-.cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.cp-card { display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; border-radius: 18px; background: var(--cp-surface); box-shadow: inset 0 0 0 1px var(--cp-line); transition: box-shadow .3s, translate .3s; animation: cp-in .4s ease both; }
-.cp-card:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px rgb(var(--gazin-white-rgb) / .5), 0 20px 40px -26px rgb(0 0 0 / .7); }
-.cp-card-art { display: grid; place-items: center; height: 170px; padding: 16px; border: 0; background: radial-gradient(ellipse 70% 70% at 50% 45%, rgb(var(--gazin-blue-bright-rgb) / .28), transparent 70%), var(--gazin-navy); cursor: zoom-in; }
-.cp-card-art .cp-logo { max-height: 138px; width: auto; object-fit: contain; transition: scale .45s cubic-bezier(.2, .8, .2, 1); }
-.cp-card-art .cp-page { max-height: 138px; width: auto; }
-.cp-card:hover .cp-card-art .cp-logo { scale: 1.05; }
-.cp-card-body { display: grid; gap: 5px; align-content: start; padding: 14px 16px 6px; }
-.cp-card-meta { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gazin-blue-light); }
-.cp-card-name { font: 700 16px/1.2 var(--font-display); color: var(--ch-fg); }
-.cp-card-when { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--gazin-white); }
-.cp-card-text { font-size: 12.5px; line-height: 1.5; color: var(--ch-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.cp-card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 16px; }
-.cp-card-actions .cp-view, .cp-card-actions .cp-download { min-height: 36px; padding: 0 12px; font-size: 10.5px; }
-.cp-empty { display: grid; justify-items: start; gap: 10px; padding: 20px; border: 1px dashed var(--cp-line); border-radius: 16px; color: var(--ch-muted); }
 
 /* Details panel */
 /* Always centred on screen, both axes (explicit: no reliance on UA dialog defaults). */
@@ -214,26 +190,20 @@
 
 @media (max-width: 1100px) {
   .layout-mosaic.layout-campaigns > .subsection:nth-child(n) { grid-column: 1 / -1; }
+  .cp-creative, .cp-hierarchy { grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); }
+  .cp-creative-principles, .cp-hierarchy-aside { grid-column: 1 / -1; }
+  .cp-creative-principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cp-feature, .cp-calendar, .cp-supplier, .cp-standard { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {
   .cp-creative, .cp-hierarchy, .cp-compare, .cp-viewer-grid, .cp-supplier-facts { grid-template-columns: minmax(0, 1fr); }
-  .cp-creative-stage, .cp-hierarchy-stage { position: static; }
+  .cp-creative-principles { grid-template-columns: minmax(0, 1fr); }
+  .cp-creative-stage, .cp-hierarchy-stage { justify-self: center; width: min(100%, 320px); }
   .cp-format-stage { min-height: 260px; }
   .cp-recurring { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cp-supplier { padding: 18px; }
   .cp-months { grid-template-rows: none; grid-auto-flow: row; }
-  .cp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .cp-card-actions .cp-view, .cp-card-actions .cp-download, .cp-card-actions .cp-unavailable { padding: 0 8px; font-size: 9.5px; letter-spacing: .04em; }
-  .cp-card-when { font-size: 11px; }
-  .cp-card-art { height: 120px; }
-  .cp-card-art .cp-logo, .cp-card-art .cp-page { max-height: 96px; }
-  .cp-card-text { display: none; }
-  .cp-card-actions { flex-direction: column; }
-  .cp-card-actions > * { justify-content: center; }
   .cp-format-stage { min-height: 260px; }
   .cp-viewer-art { min-height: 220px; padding: 20px; }
   .cp-viewer-info { padding: 22px 18px; }
-  .cp-library, .cp-calendar { padding: 18px; }
-  .cp-library-head .cp-button, .cp-calendar-actions .cp-button { width: 100%; }
 }

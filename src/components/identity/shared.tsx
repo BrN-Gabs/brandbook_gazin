@@ -120,11 +120,16 @@ export function OfficialLogo({ className = '', alt = logoFile.alt, decorative = 
  * image (white letters → visible, blue field → ~3%). Geometry comes straight from the
  * file; only the paint changes. Used for didactic highlights, never as a logo.
  */
-export function LogoLetters({ fill = 'var(--gazin-white)', className }: { fill?: string; className?: string }) {
+export function LogoLetters({ fill = 'var(--gazin-white)', className, solid = false }: { fill?: string; className?: string; solid?: boolean }) {
   const id = useSvgId('vi-letters')
   return <g className={className}>
+    {/* solid: the blue field drops to zero (letters only, no faint box); edges stay smooth. */}
+    {solid && <filter id={`${id}-solid`} colorInterpolationFilters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0" />
+      <feComponentTransfer><feFuncR type="linear" slope="2" intercept="-.6" /><feFuncG type="linear" slope="2" intercept="-.6" /><feFuncB type="linear" slope="2" intercept="-.6" /></feComponentTransfer>
+    </filter>}
     <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-      <image href={logoUrl} width={W} height={H} />
+      <image href={logoUrl} width={W} height={H} filter={solid ? `url(#${id}-solid)` : undefined} />
     </mask>
     <rect width={W} height={H} fill={fill} mask={`url(#${id})`} />
   </g>

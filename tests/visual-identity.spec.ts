@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { brandChapters } from '../src/data/brandChapters'
-import { digitalBlue, logoArchive, logoAsset, logoFile, misuses, variants } from '../src/data/visualIdentity'
+import { digitalBlue, logoAsset, logoFile, misuses, symbology, variants } from '../src/data/visualIdentity'
 import { readFileSync } from 'node:fs'
 import { architecture, otherBrands } from '../src/data/brandArchitecture'
 
@@ -9,12 +9,15 @@ const groupLogos: { slug: string; name: string; bytes: number }[] = JSON.parse(r
 import { skipOpening } from './helpers'
 
 const chapter = brandChapters.find(item => item.id === 'identidade-visual')!
-const section = (page: Page, index: number) => page.locator(`#${chapter.subsections[index].id}`)
-const goTo = async (page: Page, index: number) => {
+/** Topics are addressed by their fixed id (order: Logomarca, Elementos Gráficos, Cores…); the
+ * numbers below are the original topic keys: 0 Logomarca … 7 Elementos Gráficos, 8 Iconografia, 9 Arquitetura. */
+const idOf = (key: number) => `identidade-visual-${key < 8 ? key + 1 : key === 8 ? 'iconografia' : 9}`
+const section = (page: Page, key: number) => page.locator(`#${idOf(key)}`)
+const goTo = async (page: Page, key: number | string) => {
   // On desktop the Nossa História pin (wheel-driven, with or without motion) changes the page
   // height when it is created: jump only once it exists.
   if (await page.evaluate(() => matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)').matches)) await expect(page.locator('#historia')).toHaveAttribute('data-pin-start', /[0-9]+/)
-  await page.evaluate(id => document.getElementById(id)!.scrollIntoView({ block: 'start', behavior: 'instant' }), chapter.subsections[index].id)
+  await page.evaluate(id => document.getElementById(id)!.scrollIntoView({ block: 'start', behavior: 'instant' }), typeof key === 'string' ? key : idOf(key))
   await page.waitForTimeout(300)
 }
 
@@ -33,11 +36,13 @@ test.describe('Identidade Visual', () => {
     await page.goto('/')
     await skipOpening(page)
     expect(chapter.subsections.map(item => item.title)).toEqual([
-      'A Logomarca', 'Cores Institucionais', 'Tipografia', 'Versões e Aplicações',
-      'Área de Segurança', 'Reduções e Legibilidade', 'Usos Incorretos', 'Elementos Gráficos', 'Iconografia', 'Arquitetura de Marcas do Grupo Gazin',
+      'A Logomarca', 'Elementos Gráficos', 'Cores Institucionais', 'Tipografia', 'Versões e Aplicações',
+      'Área de Segurança', 'Reduções e Legibilidade', 'Usos Incorretos', 'Iconografia', 'Arquitetura de Marcas do Grupo Gazin',
     ])
-    for (const [index, subsection] of chapter.subsections.entries()) {
-      await expect(section(page, index).getByRole('heading', { level: 3, name: subsection.title })).toBeVisible()
+    // Elementos Gráficos comes right after A Logomarca, also on the page.
+    expect(await page.locator('#identidade-visual article[id^="identidade-visual-"], #identidade-visual section[id^="identidade-visual-"]').evaluateAll(items => items.map(item => item.id))).toEqual(chapter.subsections.map(item => item.id))
+    for (const subsection of chapter.subsections) {
+      await expect(page.locator(`#${subsection.id}`).getByRole('heading', { level: 3, name: subsection.title })).toBeVisible()
       await expect(page.locator(`.vi-subnav a[href="#${subsection.id}"]`)).toContainText(subsection.number)
     }
     // Facts from the manual.
@@ -79,7 +84,7 @@ test.describe('Identidade Visual', () => {
         const img = image as HTMLImageElement, box = img.getBoundingClientRect()
         return { src: img.getAttribute('src')!, rendered: box.height ? box.width / box.height : 0, natural: img.naturalWidth / img.naturalHeight }
       }))
-    expect(ratios.length).toBeGreaterThanOrEqual(10)
+    expect(ratios.length).toBeGreaterThanOrEqual(5)
     for (const { src, rendered, natural } of ratios) {
       expect(src.includes(logoFile.src) || src.includes('assets/logos/gazin-'), src).toBe(true)
       if (rendered) expect(Math.abs(rendered - natural), src).toBeLessThan(.05)
@@ -148,31 +153,11 @@ test.describe('Identidade Visual', () => {
     await misuseTabs.nth(3).click()
     await expect(page.locator('.vi-compare-item.is-wrong [role="img"]')).toHaveAttribute('aria-label', /não utilizar/)
 
-    // 02.8 digital layer toggle.
+    // 02.8: the symbology now lives in Elementos Gráficos; the digital layer is gone.
     await goTo(page, 7)
-    const layer = page.getByRole('button', { name: /camada digital/ })
-    await layer.click()
-    await expect(layer).toHaveAttribute('aria-pressed', 'false')
-  })
-
-  test('downloads: todas as versões, com e sem slogan, e o pacote .zip', async ({ page, request }) => {
-    await page.goto('/')
-    await skipOpening(page)
-    const links = page.locator('#downloads-logomarca a[download]')
-    await expect(links).toHaveCount(variants.length * 2 + 1)
-    const expected = [logoArchive, ...variants.flatMap(variant => [logoAsset(variant.id, true), logoAsset(variant.id, false)])]
-    const hrefs = await links.evaluateAll(anchors => anchors.map(anchor => anchor.getAttribute('href')!))
-    for (const file of expected) expect(hrefs.some(href => href.endsWith(file))).toBe(true)
-    for (const href of hrefs) {
-      const response = await request.get(href)
-      expect(response.status(), href).toBe(200)
-      const body = await response.body()
-      // PNG or ZIP signature.
-      expect(body.subarray(0, 4).toString('hex'), href).toMatch(href.endsWith('.zip') ? /^504b0304$/ : /^89504e47$/)
-    }
-    // A real browser download from the "baixar todas" button.
-    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#downloads-logomarca').getByRole('link', { name: /Baixar todas/ }).click()])
-    expect(download.suggestedFilename()).toBe('gazin-logos.zip')
+    await expect(section(page, 7).locator('.vi-symbol')).toHaveCount(symbology.length)
+    await expect(section(page, 7)).not.toContainText(/camada digital|Linguagem visual/i)
+    await expect(section(page, 0).locator('.vi-symbol')).toHaveCount(0)
   })
 
   test('02.9: arquitetura do manual com as marcas clicáveis e baixáveis', async ({ page, request }) => {
@@ -181,7 +166,7 @@ test.describe('Identidade Visual', () => {
     await goTo(page, 9)
     const s = section(page, 9)
     // Manual págs. 30–31: Gazin Holding at the centre, five clusters (14 brands + the main Gazin).
-    await expect(s.locator('.ba-hub')).toContainText('Uma Gazin para todos!')
+    await expect(s.locator('.ba-hub p')).toHaveCount(0)
     await expect(s.locator('.ba-cluster')).toHaveCount(architecture.clusters.length)
     await expect(s.locator('.ba-cluster .ba-brand')).toHaveCount(architecture.clusters.flatMap(cluster => cluster.brands).length)
     await expect(s.locator('.ba-others .ba-brand')).toHaveCount(otherBrands.length)
@@ -201,45 +186,24 @@ test.describe('Identidade Visual', () => {
     const detailHref = await s.getByRole('link', { name: 'Baixar Gazin Log, arquivo original (PNG)' }).getAttribute('href')
     expect((await (await request.get(detailHref!)).body()).length).toBe(groupLogos.find(logo => logo.slug === 'gazin-log')!.bytes)
     await expect(s.locator('.ba-cluster.is-c3')).toHaveClass(/is-active/)
+    // No separate brand list below the architecture.
+    await expect(s.locator('.ba-library, .vi-group-card')).toHaveCount(0)
     await page.screenshot({ path: 'docs/screenshots/identity/02-9-arquitetura.png' })
-  })
-
-  test('02.9: biblioteca das marcas com busca e download dos arquivos originais', async ({ page, request }) => {
-    await page.goto('/')
-    await skipOpening(page)
-    await goTo(page, 9)
-    const cards = section(page, 9).locator('.vi-group-card')
-    await expect(cards).toHaveCount(groupLogos.length)
-    for (const logo of groupLogos) await expect(section(page, 9).getByRole('heading', { level: 4, name: logo.name, exact: true })).toBeVisible()
-    // Every download is the untouched original from the Logos folder.
-    for (const logo of groupLogos) {
-      const href = await section(page, 9).getByRole('link', { name: `Baixar logomarca ${logo.name} (PNG)`, exact: true }).getAttribute('href')
-      const response = await request.get(href!)
-      expect(response.status(), logo.name).toBe(200)
-      expect((await response.body()).length, logo.name).toBe(logo.bytes)
-    }
-    const zip = await request.get(await section(page, 9).getByRole('link', { name: /Baixar todas/ }).getAttribute('href') as string)
-    expect((await zip.body()).subarray(0, 4).toString('hex')).toBe('504b0304')
-    // Search ignores accents and case.
-    await section(page, 9).getByRole('searchbox').fill('colchoes')
-    await expect(cards).toHaveCount(2)
-    await section(page, 9).getByRole('searchbox').fill('xyz')
-    await expect(section(page, 9).locator('.vi-group-empty')).toBeVisible()
   })
 
   test('a navegação contextual acompanha o scroll e leva ao subtópico', async ({ page }) => {
     await page.goto('/')
     await skipOpening(page)
     await goTo(page, 4)
-    await expect(page.locator(`.vi-subnav a[href="#${chapter.subsections[4].id}"]`)).toHaveAttribute('aria-current', 'true')
-    await page.locator(`.vi-subnav a[href="#${chapter.subsections[1].id}"]`).click()
+    await expect(page.locator(`.vi-subnav a[href="#${idOf(4)}"]`)).toHaveAttribute('aria-current', 'true')
+    await page.locator(`.vi-subnav a[href="#${idOf(1)}"]`).click()
     await expect(section(page, 1)).toBeInViewport()
-    await expect(page.locator(`.vi-subnav a[href="#${chapter.subsections[1].id}"]`)).toHaveAttribute('aria-current', 'true')
+    await expect(page.locator(`.vi-subnav a[href="#${idOf(1)}"]`)).toHaveAttribute('aria-current', 'true')
     await expect(page.locator('.nav-current')).toContainText('Identidade Visual')
   })
 
   test('F5 dentro do capítulo reinicia pela introdução', async ({ page }) => {
-    await page.goto(`/#${chapter.subsections[2].id}`)
+    await page.goto(`/#${idOf(2)}`)
     await skipOpening(page)
     await page.reload()
     await expect.poll(() => page.evaluate(() => location.hash)).toBe('')
@@ -254,8 +218,8 @@ for (const width of [1440, 1024, 768, 390, 320]) {
     await mkdir('docs/screenshots/identity', { recursive: true })
     await page.goto('/')
     await skipOpening(page)
-    for (const [index, subsection] of chapter.subsections.entries()) {
-      await goTo(page, index)
+    for (const subsection of chapter.subsections) {
+      await goTo(page, subsection.id)
       await page.waitForTimeout(1200)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${subsection.title} @${width}`).toBeLessThanOrEqual(0)
       // The chapter clips overflow, so also check that no content is cut at the right edge
@@ -288,8 +252,8 @@ test.describe('Identidade Visual com movimento', () => {
     const errors = collectErrors(page)
     await page.goto('/')
     await skipOpening(page)
-    for (let index = 0; index < chapter.subsections.length; index++) {
-      await goTo(page, index)
+    for (const subsection of chapter.subsections) {
+      await goTo(page, subsection.id)
       await page.waitForTimeout(1400)
     }
     await page.evaluate(() => document.querySelector('.vi-construction-stage')!.scrollIntoView({ block: 'center', behavior: 'instant' }))

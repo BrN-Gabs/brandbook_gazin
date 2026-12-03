@@ -40,9 +40,9 @@
 .ob-info { display: grid; gap: 8px; align-content: center; min-height: 300px; }
 .ob-counter { font: 600 14px var(--font-sans); letter-spacing: .1em; color: var(--ch-muted); }
 .ob-counter b { font: 800 30px var(--font-display); letter-spacing: -.02em; color: var(--ch-fg); }
-.ob-segment { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ch-accent); }
+.ob-segment { font-size: 12.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ch-accent); }
 .ob-info h4 { font: 800 clamp(30px, 3vw, 44px)/1.05 var(--font-display); letter-spacing: -.04em; color: var(--ch-fg); }
-.ob-description { min-height: 5.1em; font-size: 15px; line-height: 1.7; color: var(--ch-muted); }
+.ob-description { min-height: 5.1em; font-size: 17px; line-height: 1.7; color: var(--ch-muted); }
 .ob-nav { display: flex; gap: 10px; margin-top: 8px; }
 .ob-nav button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ob-line); border-radius: 50%; background: none; color: var(--ch-fg); cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
 .ob-nav button:hover { background: var(--gazin-blue); border-color: var(--gazin-blue); color: var(--gazin-white); }

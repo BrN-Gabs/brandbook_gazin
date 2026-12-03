@@ -11,6 +11,7 @@ import { BrandPillars } from './sections/BrandPillars'
 import { OurHistory } from './sections/OurHistory'
 import { SuccessTree } from './sections/SuccessTree'
 import { brandContent } from './data/brandContent'
+import { features } from './data/features'
 import { brandChapters } from './data/brandChapters'
 import { BrandbookChapter } from './components/chapters/BrandbookChapter'
 import { BrandbookNav } from './components/BrandbookNav'
@@ -36,7 +37,8 @@ export default function App() {
       <BrandValues />
       <BrandPillars />
       <OurHistory />
-      <SuccessTree reduced={!motion.enabled} />
+      {/* Árvore da Jornada: hidden for now, code kept (switch in src/data/features.ts). */}
+      {features.successTree && <SuccessTree reduced={!motion.enabled} />}
       {/* Chapters 01–11: structure only, content comes from src/data/brandChapters.ts. */}
       {brandChapters.map(chapter => <BrandbookChapter key={chapter.id} chapter={chapter} />)}
     </main>

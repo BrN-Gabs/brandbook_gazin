@@ -68,8 +68,8 @@ test.describe('Desktop com movimento', () => {
     await expect(card(page, 3).getByRole('button', { name: 'Detalhes abertos' })).toHaveAttribute('aria-expanded', 'true')
     await expect(detail(page)).toBeInViewport()
     await expect(detail(page).locator('#in-detail-title')).toBeFocused()
-    // Chapter index link → selects the card.
-    await page.locator('#comunicacao-interna .chapter-nav a[href="#comunicacao-interna-5"]').click()
+    // Chapter index (list morphed into the sticky pill once inside the chapter) → selects the card.
+    await page.locator('#comunicacao-interna').locator('.chapter-nav a[href="#comunicacao-interna-5"], .vi-subnav a[href="#comunicacao-interna-5"], .subnav-morph-row[href="#comunicacao-interna-5"]').filter({ visible: true }).first().click()
     await expect(detail(page).locator('#in-detail-title')).toHaveText('Padronização da Linguagem Interna')
     await expect(card(page, 5)).toHaveClass(/is-active/)
   })

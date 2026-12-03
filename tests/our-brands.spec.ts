@@ -21,12 +21,12 @@ const allRatiosKept = (page: Page, selector: string) => page.locator(selector).e
 
 test.beforeAll(async () => { await mkdir(shots, { recursive: true }) })
 
-test('dados: dez marcas do portfólio, logo após Identidade Visual (Arquitetura de Marcas)', () => {
+test('dados: nove marcas do portfólio (sem a Gazin A–Z), logo após Identidade Visual (Arquitetura de Marcas)', () => {
   const ids = brandChapters.map(item => item.id)
   expect(ids.indexOf('nossas-marcas')).toBe(ids.indexOf('identidade-visual') + 1)
   expect(chapter.number).toBe('03')
   expect(ourBrands.map(item => `${item.name} · ${item.segment}`)).toEqual([
-    'Gazin A–Z · Compras e serviços', 'GamerZone · Produtos gamers', 'DONE · Eletrodomésticos e utilidades', 'Ecoflash · Mobilidade urbana',
+    'GamerZone · Produtos gamers', 'DONE · Eletrodomésticos e utilidades', 'Ecoflash · Mobilidade urbana',
     'Gold Confort · Colchões e franquias', 'Sleep On · Colchões e e-commerce', 'Mark Blank · Moda, casa e acessórios', 'Grock · Pneus',
     'Fitmotion · Produtos fitness', 'Colorvision · Televisores e monitores',
   ])
@@ -45,7 +45,7 @@ test.describe('Desktop', () => {
     await expect(root).toBeInViewport()
     await expect(root.locator('.vb-lead-title')).toHaveText(ourBrandsIntro.title)
     const tiles = root.locator('.ob-gallery button')
-    await expect(tiles).toHaveCount(10)
+    await expect(tiles).toHaveCount(9)
     for (const img of await root.locator('.ob-gallery img').all()) expect((await request.get((await img.getAttribute('src'))!)).status()).toBe(200)
     await root.locator('.ob-gallery').scrollIntoViewIfNeeded()
     await expect.poll(() => allRatiosKept(page, '#nossas-marcas .ob-gallery img')).toBe(true)
@@ -54,8 +54,8 @@ test.describe('Desktop', () => {
     await tiles.filter({ hasText: 'Ecoflash' }).click()
     const viewer = root.locator('.ob-viewer')
     await expect(viewer.locator('h4')).toHaveText('Ecoflash')
-    await expect(viewer.locator('.ob-counter')).toHaveText('04 / 10')
-    await expect(viewer).toContainText(ourBrands[3].description)
+    await expect(viewer.locator('.ob-counter')).toHaveText('03 / 09')
+    await expect(viewer).toContainText(ourBrands[2].description)
     const height = await viewer.evaluate(element => element.getBoundingClientRect().height)
     await viewer.getByRole('button', { name: /Próxima marca/ }).click()
     await expect(viewer.locator('h4')).toHaveText('Gold Confort')
@@ -63,11 +63,11 @@ test.describe('Desktop', () => {
     await viewer.focus()
     await page.keyboard.press('ArrowLeft')
     await page.keyboard.press('ArrowLeft')
-    await expect(viewer.locator('.ob-counter')).toHaveText('03 / 10')
+    await expect(viewer.locator('.ob-counter')).toHaveText('02 / 09')
     await viewer.getByRole('button', { name: /Marca anterior/ }).click()
     await viewer.getByRole('button', { name: /Marca anterior/ }).click()
     await viewer.getByRole('button', { name: /Marca anterior/ }).click()
-    await expect(viewer.locator('.ob-counter')).toHaveText('10 / 10')
+    await expect(viewer.locator('.ob-counter')).toHaveText('08 / 09')
     await root.getByRole('button', { name: 'Mark Blank', exact: true }).click()
     await expect(viewer.locator('h4')).toHaveText('Mark Blank')
     await expect.poll(() => allRatiosKept(page, '#nossas-marcas .ob-stage img')).toBe(true)

@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowUpRight, Ban, BarChart3, BookOpen, Check, Download, FileArchive, MessageCircle, Search, Sparkles } from 'lucide-react'
 import type { Chapter, Subsection } from '../../data/brandChapters'
-import { characterFiles, charactersIntro, gia, guidelines, library, teo, type CharacterFile } from '../../data/characters'
+import { characterFiles, charactersIntro, gia, guidelines, library, teo } from '../../data/characters'
 import { Segmented } from '../digital/DigitalShared'
 import '../../styles/characters.css'
 
@@ -20,34 +20,48 @@ function Section({ subsection, children, className = '' }: { subsection: Subsect
 const TeoImage = ({ className = '', style }: { className?: string; style?: CSSProperties }) =>
   <img className={`ch-teo-img ${className}`} style={style} src={`${base}${teo.image.path}`} width={teo.image.width} height={teo.image.height} alt={teo.image.alt} loading="lazy" decoding="async" draggable={false} />
 
-/** GI.A (official pose) on a network of blue lines and points (CSS/SVG, light). */
+/** GI.A (official pose). */
 function GiaMark({ small = false, full = false }: { small?: boolean; full?: boolean }) {
   const image = full ? gia.hero : gia.image
   return <div className={`ch-gia-mark ${small ? 'is-small' : ''} ${full ? 'is-full' : ''}`}>
-    <svg className="ch-gia-network" viewBox="0 0 400 300" aria-hidden="true">
-      {[[60, 70, 200, 150], [340, 60, 200, 150], [40, 230, 200, 150], [360, 240, 200, 150], [120, 20, 200, 150], [290, 285, 200, 150]].map(([x1, y1, x2, y2], index) =>
-        <g key={index} style={{ '--i': index } as CSSProperties}><line x1={x1} y1={y1} x2={x2} y2={y2} /><circle cx={x1} cy={y1} r="4" /></g>)}
-    </svg>
     <img className="ch-gia-img" src={`${base}${image.path}`} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" draggable={false} />
   </div>
 }
 
-/** Official poses of a character: pick one to see it large. Black-background poses stay as supplied. */
-function PoseGallery({ who }: { who: Who }) {
+/**
+ * Official poses of a character: pick one to see it large and download its original file; the
+ * ZIP brings all of them (this replaces the separate library). Black-background poses stay as supplied.
+ */
+function PoseGallery({ who, note }: { who: Who; note: string }) {
   const items = characterFiles[who]
   const [active, setActive] = useState(items[who === 'teo' ? 1 : 2].id)
   const current = items.find(item => item.id === active)!
-  return <div className={`ch-poses is-${who}`}>
-    <figure className={`ch-pose-stage is-${current.background === 'preto' ? 'black' : 'clear'}`} key={current.id}>
-      <img src={`${base}${current.preview.path}`} width={current.preview.width} height={current.preview.height} alt={`${who === 'teo' ? 'Téo' : 'GI.A'}: pose ${current.name.toLowerCase()}`} decoding="async" draggable={false} />
-      <figcaption>{current.name}</figcaption>
-    </figure>
+  const name = who === 'teo' ? 'Téo' : 'GI.A'
+  const zip = characterFiles.zips[who]
+  return <div className="ch-pose-block">
+    <div className="ch-pose-head">
+      <p className="ch-kicker">Poses e expressões</p>
+      <a className="vi-download is-primary" href={`${base}${zip.path}`} download={`materiais-${who}-gazin.zip`}><FileArchive size={16} aria-hidden="true" /><span>{who === 'teo' ? 'Baixar todas as poses do Téo' : 'Baixar todas as poses da GI.A'} · ZIP · {kb(zip.bytes)}</span></a>
+    </div>
+  <div className={`ch-poses is-${who}`}>
+    <div className="ch-pose-main">
+      <figure className={`ch-pose-stage is-${current.background === 'preto' ? 'black' : 'clear'}`} key={current.id}>
+        <img src={`${base}${current.preview.path}`} width={current.preview.width} height={current.preview.height} alt={`${name}: pose ${current.name.toLowerCase()}`} decoding="async" draggable={false} />
+        <figcaption>{current.name}</figcaption>
+      </figure>
+      <div className="ch-pose-file">
+        <small>{current.format} · {current.width} × {current.height} px · {kb(current.bytes)} · fundo {current.background}</small>
+        <a className="vi-download is-compact" href={`${base}${current.path}`} download={current.file} aria-label={`Baixar ${name} · ${current.name} (${current.format})`}><Download size={15} aria-hidden="true" /><span>Baixar PNG</span></a>
+      </div>
+    </div>
     <div className="ch-pose-list" role="radiogroup" aria-label={`Poses ${who === 'teo' ? 'do Téo' : 'da GI.A'}`}>
       {items.map(item => <button key={item.id} type="button" role="radio" aria-checked={item.id === active} onClick={() => setActive(item.id)} className={item.background === 'preto' ? 'is-black' : ''} title={item.name}>
         <img src={`${base}${item.preview.path}`} width={item.preview.width} height={item.preview.height} alt="" loading="lazy" decoding="async" draggable={false} />
         <span>{item.name}</span>
       </button>)}
     </div>
+  </div>
+    <p className="ch-note">{note}</p>
   </div>
 }
 
@@ -104,11 +118,7 @@ function TeoShowcase() {
       </div>
       <dl className="ch-apps is-compact">{teo.applications.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
     </div>
-    <div className="ch-pose-block">
-      <p className="ch-kicker">Poses e expressões</p>
-      <PoseGallery who="teo" />
-      <p className="ch-note">{teo.poses.note}</p>
-    </div>
+    <PoseGallery who="teo" note={teo.poses.note} />
     <div className="ch-action">
       <div className="ch-action-head"><h4>Téo em ação</h4><Segmented label="Contexto" value={sceneId} onChange={setSceneId} options={teo.scenes.map(item => ({ id: item.id, label: item.label }))} /></div>
       <div className={`ch-scene is-${scene.id}`} key={scene.id}>
@@ -159,11 +169,7 @@ function GiaShowcase() {
         <p className="ch-note">{gia.featuresNote}</p>
       </div>
     </div>
-    <div className="ch-pose-block">
-      <p className="ch-kicker">Poses e expressões</p>
-      <PoseGallery who="gia" />
-      <p className="ch-note">{gia.poses.note}</p>
-    </div>
+    <PoseGallery who="gia" note={`${gia.poses.note} Ainda não disponíveis: ${library.pending.gia.join(' · ')}.`} />
     <figure className="ch-gia-screen">
       <div className="ch-browser"><span aria-hidden="true"><i /><i /><i /><em>gia.gazin.com.br</em></span><img src={`${base}${gia.interface.path}`} width={gia.interface.width} height={gia.interface.height} alt={gia.interface.alt} loading="lazy" decoding="async" /></div>
       <figcaption>Interface da plataforma: captura da tela inicial (recorte, sem dados do usuário). {gia.pending}</figcaption>
@@ -197,40 +203,14 @@ function CharacterComparison() {
   </div>
 }
 
-// ── 05 ────────────────────────────────────────────────────────────────────────────────
-type Asset = Pick<CharacterFile, 'id' | 'name' | 'file' | 'path' | 'format' | 'width' | 'height' | 'bytes' | 'background'> & { preview?: { path: string; width: number; height: number } }
-function AssetCard({ file, who }: { file: Asset; who: Who }) {
-  const shown = file.preview ?? file
-  return <li className="ch-asset">
-    <span className={`ch-asset-preview is-${file.background === 'preto' ? 'black' : file.background === 'interface' ? 'ui' : 'clear'}`}><img src={`${base}${shown.path}`} width={shown.width} height={shown.height} alt="" loading="lazy" decoding="async" /></span>
-    <span className="ch-asset-info"><b>{who === 'teo' ? 'Téo' : 'GI.A'} · {file.name}</b><small>{file.format} · {file.width} × {file.height} px · {kb(file.bytes)}</small><small>{file.background === 'interface' ? 'Captura da plataforma, sem dados do usuário' : `Arquivo original · fundo ${file.background}`}</small></span>
-    <a className="vi-download is-compact" href={`${base}${file.path}`} download={file.file} aria-label={`Baixar ${file.name} (${file.format})`}><Download size={15} aria-hidden="true" /><span>Baixar</span></a>
-  </li>
-}
-function CharacterAssetsLibrary() {
-  const [who, setWho] = useState<Who>('teo')
-  const items: Asset[] = characterFiles[who]
-  const zip = characterFiles.zips[who]
-  return <div className="ch-library">
-    <header><h4>{library.title}</h4><p>{library.text}</p></header>
-    <div className="ch-library-bar">
-      <Segmented label="Materiais de" value={who} onChange={setWho} options={[{ id: 'teo', label: 'Téo' }, { id: 'gia', label: 'GI.A' }]} />
-      <a className="vi-download is-primary" href={`${base}${zip.path}`} download={`materiais-${who}-gazin.zip`}><FileArchive size={16} aria-hidden="true" /><span>{who === 'teo' ? 'Baixar materiais do Téo' : 'Baixar materiais da GI.A'} · ZIP · {kb(zip.bytes)}</span></a>
-    </div>
-    <ul className="ch-assets" key={who}>{items.map(file => <AssetCard key={file.file} file={file} who={who} />)}</ul>
-    {library.pending[who].length > 0 && <p className="ch-note">Ainda não disponíveis: {library.pending[who].join(' · ')}.</p>}
-  </div>
-}
-
 /** Chapter · Personagens da Marca (data: src/data/characters.ts). */
 export function CharactersBody({ chapter }: { chapter: Chapter }) {
-  const [meet, teoSection, giaSection, guides, lib] = chapter.subsections
+  const [meet, teoSection, giaSection, guides] = chapter.subsections
   return <div className="chapter-body layout-characters">
     <p className="ch-proposal">{charactersIntro.proposal}</p>
     <Section subsection={meet} className="is-meet"><CharactersIntroduction sections={chapter.subsections} /></Section>
     <Section subsection={teoSection} className="is-teo"><TeoShowcase /></Section>
     <Section subsection={giaSection} className="is-gia"><GiaShowcase /></Section>
     <Section subsection={guides}><CharacterComparison /></Section>
-    <Section subsection={lib}><CharacterAssetsLibrary /></Section>
   </div>
 }

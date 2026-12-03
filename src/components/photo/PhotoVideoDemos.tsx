@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { Check, Clapperboard, Pause, Play, X } from 'lucide-react'
+import { Check, CircleCheck, Clapperboard, Pause, Play, X } from 'lucide-react'
 import { audiovisual, framing, lighting, motionEditing, pvLabels, style, type Topic } from '../../data/photoVideo'
 import { photoSrc, ZoomablePhoto } from './PhotographyLightbox'
 
@@ -7,6 +7,13 @@ const base = import.meta.env.BASE_URL
 
 export function Topics({ items }: { items: Topic[] }) {
   return <dl className="pv-topics">{items.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
+}
+/** Highlighted card: short questions or checks, each with an icon. */
+export function CheckCard({ title, items }: { title: string; items: string[] }) {
+  return <section className="pv-checkcard" aria-label={title}>
+    <p className="pv-checkcard-title">{title}</p>
+    <ul>{items.map(item => <li key={item}><CircleCheck size={17} aria-hidden="true" />{item}</li>)}</ul>
+  </section>
 }
 export function Checklist({ title, items, kind }: { title: string; items: string[]; kind: 'do' | 'avoid' }) {
   return <section className={`pv-checklist is-${kind}`} aria-label={title}>
@@ -46,6 +53,7 @@ export function PhotographyStyle() {
         <Checklist title="Fotografias recomendadas" items={style.recommended} kind="do" />
         <Checklist title="Evitar" items={style.avoid} kind="avoid" />
       </div>
+      <CheckCard title="Antes de escolher a foto, pergunte" items={style.questions} />
     </div>
   </div>
 }
@@ -175,6 +183,7 @@ export function LightingDemo() {
         <Checklist title="Tratamento, com moderação" items={lighting.treatment} kind="do" />
         <Checklist title="Evitar" items={lighting.avoid} kind="avoid" />
       </div>
+      <CheckCard title="Antes de publicar, confira" items={lighting.review} />
     </div>
   </div>
 }

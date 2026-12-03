@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { brandChapters, placeholderCopy } from '../src/data/brandChapters'
 import { skipOpening } from './helpers'
+import { features } from '../src/data/features'
 
 test.use({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } })
 
@@ -11,8 +12,9 @@ test('11 capítulos, na ordem, logo após os Pilares, só com estrutura e espaç
   const order = await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id))
   const pillars = order.indexOf('pilares')
   // Nossa História and the Árvore da Jornada (Essência) sit between the pillars and chapter 01.
-  expect(order.slice(pillars + 1, pillars + 3)).toEqual(['historia', 'arvore'])
-  expect(order.slice(pillars + 3)).toEqual(brandChapters.map(chapter => chapter.id))
+  const essence = features.successTree ? ['historia', 'arvore'] : ['historia']
+  expect(order.slice(pillars + 1, pillars + 1 + essence.length)).toEqual(essence)
+  expect(order.slice(pillars + 1 + essence.length)).toEqual(brandChapters.map(chapter => chapter.id))
   for (const chapter of brandChapters) {
     const section = page.locator(`#${chapter.id}`)
     await expect(section.getByRole('heading', { level: 2 })).toHaveText(chapter.title)
@@ -30,7 +32,7 @@ test('11 capítulos, na ordem, logo após os Pilares, só com estrutura e espaç
   await expect(page.locator('.status-badge, .helix-mark')).toHaveCount(0)
   await expect(page.locator('main')).not.toContainText(placeholderCopy.status.planned)
   await expect(page.locator('main')).not.toContainText(placeholderCopy.status.ready)
-  expect(brandChapters.reduce((sum, chapter) => sum + chapter.subsections.length, 0)).toBe(60)
+  expect(brandChapters.reduce((sum, chapter) => sum + chapter.subsections.length, 0)).toBe(54)
 })
 
 test('Todos os capítulos: título, subtítulo em uma linha e descrição', async ({ page }) => {
@@ -86,7 +88,7 @@ test('Menu: capítulos expansíveis levam ao subtópico, indicam a seção ativa
   await page.waitForTimeout(500)
   await page.screenshot({ path: 'docs/screenshots/chapters/menu.png' })
   await dialog.getByRole('button', { name: 'Mostrar assuntos de Identidade Visual' }).click()
-  await dialog.getByRole('link', { name: '02.2 Cores Institucionais' }).click()
+  await dialog.getByRole('link', { name: '02.3 Cores Institucionais' }).click()
   await expect(dialog).toBeHidden()
   await expect(page.locator('#identidade-visual-2')).toBeInViewport()
   await expect.poll(() => page.evaluate(() => location.hash)).toBe('#identidade-visual-2')
@@ -95,7 +97,7 @@ test('Menu: capítulos expansíveis levam ao subtópico, indicam a seção ativa
   await expect(page.locator('.nav-current')).toContainText('Identidade Visual')
   await trigger.click()
   await expect(dialog.locator('a[aria-current="true"]').first()).toHaveText(/Identidade Visual/)
-  await expect(dialog.getByRole('link', { name: '02.2 Cores Institucionais' })).toHaveAttribute('aria-current', 'true')
+  await expect(dialog.getByRole('link', { name: '02.3 Cores Institucionais' })).toHaveAttribute('aria-current', 'true')
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()
@@ -113,16 +115,21 @@ test('Menu pelo teclado: abre, mantém o foco dentro e navega', async ({ page })
   await expect(dialog).toBeVisible()
   for (let i = 0; i < 40; i++) await page.keyboard.press('Tab')
   expect(await dialog.evaluate(el => el.contains(document.activeElement))).toBe(true)
-  await dialog.getByRole('link', { name: '12 Governança da Marca' }).focus()
+  await dialog.getByRole('link', { name: '11 Patrocínios e Eventos' }).focus()
   await page.keyboard.press('Enter')
-  await expect(page.locator('#governanca')).toBeInViewport()
+  await expect(page.locator('#patrocinios-eventos')).toBeInViewport()
   await expect(page.locator('.dna-loader')).toHaveCount(0)
 })
 
 test('Navegação interna do capítulo, sem bloco de próximo capítulo', async ({ page }) => {
   await page.goto('/')
   await skipOpening(page)
-  await page.locator('#posicionamento').scrollIntoViewIfNeeded()
+  // Index list in the middle of the screen (it only morphs into the sticky pill near the top).
+  await page.evaluate(() => {
+    const list = document.querySelector('#posicionamento .chapter-nav ol')!
+    scrollTo({ top: list.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: 'instant' })
+  })
+  await expect(page.locator('#posicionamento')).toHaveAttribute('data-subnav', 'list')
   await page.locator('#posicionamento .chapter-nav').getByRole('link', { name: /Proposta de Valor/ }).click()
   await expect(page.locator('#posicionamento-3')).toBeInViewport()
   await expect(page.locator('.chapter-next')).toHaveCount(0)
@@ -143,7 +150,7 @@ test('Celular: capítulos sem rolagem lateral e menu em tela cheia', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   await skipOpening(page)
-  for (const id of ['identidade-visual', 'comunicacao-digital', 'patrocinios-eventos', 'governanca']) {
+  for (const id of ['identidade-visual', 'comunicacao-digital', 'patrocinios-eventos']) {
     await page.evaluate(target => document.getElementById(target)!.scrollIntoView({ behavior: 'instant' }), id)
     await page.waitForTimeout(700)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

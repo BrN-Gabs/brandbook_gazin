@@ -33,12 +33,12 @@ test('dados: capítulo após Nossas Marcas, numeração por posição e sem dupl
   expect(ids.indexOf('nossas-marcas')).toBe(ids.indexOf('identidade-visual') + 1)
   expect(brandChapters.map(chapter => chapter.number)).toEqual(brandChapters.map((_, index) => String(index + 1).padStart(2, '0')))
   const chapter = brandChapters.find(item => item.id === 'personagens')!
-  expect(chapter.subsections.map(item => item.title)).toEqual(['Conheça os Personagens', 'Téo: Atendimento e Relacionamento', 'GI.A: Inteligência Artificial Gazin', 'Diretrizes de Aplicação', 'Biblioteca de Personagens'])
+  expect(chapter.subsections.map(item => item.title)).toEqual(['Conheça os Personagens', 'Téo: Atendimento e Relacionamento', 'GI.A: Inteligência Artificial Gazin', 'Diretrizes de Aplicação'])
   // The four GI.A functions are exactly the ones shown in the platform screenshot.
   expect(gia.features.map(item => item.label)).toEqual(['Pesquisar', 'Criar', 'Analisar', 'Aprender'])
   // Téo original published unchanged.
   const original = characterFiles.teo.find(file => file.id === 'teo-joinha')!
-  expect((await readFile(`public/${original.path}`)).equals(await readFile('C:/Users/bruno.silva/Desktop/Personagens/TEO/TEO JOINHA FINAL 2026.png'))).toBe(true)
+  expect((await readFile(`public/${original.path}`)).equals(await readFile('C:/Users/bruno.silva/Desktop/Outros/Personagens/TEO/TEO JOINHA FINAL 2026.png'))).toBe(true)
 })
 
 test.describe('Desktop', () => {
@@ -117,27 +117,27 @@ test.describe('Desktop', () => {
     await page.screenshot({ path: `${shots}/diretrizes.png` })
   })
 
-  test('biblioteca: arquivos reais, downloads individuais e ZIPs', async ({ page, request }) => {
-    await open(page, 5)
-    const s = section(page, 5)
-    for (const who of ['teo', 'gia'] as const) {
-      await s.getByRole('radio', { name: who === 'teo' ? 'Téo' : 'GI.A' }).click()
-      const files = characterFiles[who]
-      await expect(s.locator('.ch-assets')).not.toContainText('Interface')
-      await expect(s.locator('.ch-asset')).toHaveCount(files.length)
-      for (const file of files) {
-        const body = await (await request.get((await s.locator(`a[download="${file.file}"]`).getAttribute('href'))!)).body()
+  test('poses: cada pose baixa o arquivo original e o ZIP traz todas (sem biblioteca separada)', async ({ page, request }) => {
+    for (const [index, who] of [[2, 'teo'], [3, 'gia']] as const) {
+      await open(page, index)
+      const s = section(page, index)
+      const group = s.getByRole('radiogroup', { name: who === 'teo' ? 'Poses do Téo' : 'Poses da GI.A' })
+      for (const file of characterFiles[who]) {
+        await group.getByRole('radio', { name: file.name, exact: true }).click()
+        const link = s.locator(`.ch-pose-file a[download="${file.file}"]`)
+        const body = await (await request.get((await link.getAttribute('href'))!)).body()
         expect(body.length, file.file).toBe(file.bytes)
         expect(body.subarray(1, 4).toString(), file.file).toBe('PNG')
       }
-      const zip = s.getByRole('link', { name: new RegExp(`Baixar materiais d${who === 'teo' ? 'o Téo' : 'a GI.A'}`) })
+      const zip = s.getByRole('link', { name: new RegExp(`Baixar todas as poses d${who === 'teo' ? 'o Téo' : 'a GI.A'}`) })
       const zipBody = await (await request.get((await zip.getAttribute('href'))!)).body()
       expect(zipBody.subarray(0, 2).toString()).toBe('PK')
       expect(zipBody.length).toBe(characterFiles.zips[who].bytes)
     }
-    const [download] = await Promise.all([page.waitForEvent('download'), s.getByRole('link', { name: /Baixar materiais da GI.A/ }).click()])
+    await expect(page.locator('.ch-library, .ch-asset')).toHaveCount(0)
+    const [download] = await Promise.all([page.waitForEvent('download'), section(page, 3).getByRole('link', { name: /Baixar todas as poses da GI.A/ }).click()])
     expect(download.suggestedFilename()).toBe('materiais-gia-gazin.zip')
-    await page.screenshot({ path: `${shots}/biblioteca.png` })
+    await section(page, 3).locator('.ch-pose-block').screenshot({ path: `${shots}/poses-download.png` })
   })
 
   test('F5 dentro do capítulo recomeça pela introdução', async ({ page }) => {
@@ -155,7 +155,7 @@ test.describe('Celular', () => {
     const errors = errorsOf(page)
     await page.goto('/')
     await skipOpening(page)
-    for (const n of [1, 2, 3, 5]) {
+    for (const n of [1, 2, 3, 4]) {
       await section(page, n).evaluate(element => element.scrollIntoView({ behavior: 'instant' }))
       await page.waitForTimeout(500)
       await page.screenshot({ path: `${shots}/mobile-${n}.png` })

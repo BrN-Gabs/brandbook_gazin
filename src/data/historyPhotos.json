@@ -197,13 +197,49 @@
     "width": 900,
     "height": 900
   },
-  "2023-encontro-fornecedores": {
-    "source": "IMG_8195.jpg",
+  "2023-gazinbank": {
+    "source": "GAZINBANK - 2023.jpg",
     "original": {
-      "width": 1528,
-      "height": 1017
+      "width": 5727,
+      "height": 3818
     },
     "width": 900,
-    "height": 599
+    "height": 600
+  },
+  "2024-araguatins": {
+    "source": "ARAGUATINS - 2024.jpg",
+    "original": {
+      "width": 1920,
+      "height": 1080
+    },
+    "width": 900,
+    "height": 506
+  },
+  "2025-faturamento": {
+    "source": "FATURAMENTO - 2025.jpg",
+    "original": {
+      "width": 1920,
+      "height": 1280
+    },
+    "width": 900,
+    "height": 600
+  },
+  "2026-patos-de-minas": {
+    "source": "PATOS - 2026.jpeg",
+    "original": {
+      "width": 1600,
+      "height": 1200
+    },
+    "width": 900,
+    "height": 675
+  },
+  "2026-vera": {
+    "source": "VERA - 2026.jpg",
+    "original": {
+      "width": 1599,
+      "height": 899
+    },
+    "width": 900,
+    "height": 506
   }
 }

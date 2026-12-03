@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, ImageOff, X } from 'lucide-react'
-import { historyPhoto, type HistoryEvent } from '../../data/history'
+import { eventPhotos, type HistoryEvent } from '../../data/history'
 
 const base = import.meta.env.BASE_URL
 const scrollKeys = new Set([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'])
@@ -20,7 +20,7 @@ export function HistoryViewer({ events, index, onNavigate, onClose }: {
   const closeButton = useRef<HTMLButtonElement>(null)
   const [failed, setFailed] = useState<string | null>(null)
   const event = events[index]
-  const photo = historyPhoto(event.id)
+  const photos = eventPhotos(event)
   const hasPrevious = index > 0, hasNext = index < events.length - 1
 
   useEffect(() => { closeButton.current?.focus({ preventScroll: true }) }, [])
@@ -42,8 +42,7 @@ export function HistoryViewer({ events, index, onNavigate, onClose }: {
   // Warm up the neighbours so navigating feels instant.
   useEffect(() => {
     for (const neighbour of [events[index - 1], events[index + 1]]) {
-      const source = neighbour && historyPhoto(neighbour.id)
-      if (source) new Image().src = `${base}${source.large}`
+      if (neighbour) for (const { photo } of eventPhotos(neighbour)) if (photo) new Image().src = `${base}${photo.large}`
     }
   }, [events, index])
 
@@ -62,10 +61,10 @@ export function HistoryViewer({ events, index, onNavigate, onClose }: {
   return <div className="history-viewer" onKeyDown={onKeyDown} onClick={clickEvent => { if (clickEvent.target === clickEvent.currentTarget) onClose() }}
     ref={dialog} role="dialog" aria-modal="true" aria-labelledby="history-viewer-title" data-lenis-prevent>
     <div className="history-viewer-panel">
-      <figure className="history-viewer-figure" key={event.id}>
-        {photo && failed !== event.id
-          ? <img src={`${base}${photo.large}`} width={photo.width} height={photo.height} alt={event.alt} decoding="async" onError={() => setFailed(event.id)} />
-          : <span className="history-photo-missing"><ImageOff size={28} aria-hidden="true" /><span>Fotografia indisponível</span></span>}
+      <figure className={`history-viewer-figure ${photos.length > 1 ? 'is-pair' : ''}`} key={event.id}>
+        {photos.map(({ id, alt, photo }) => photo && failed !== id
+          ? <img key={id} src={`${base}${photo.large}`} width={photo.width} height={photo.height} alt={alt} style={{ '--ratio': photo.width / photo.height } as CSSProperties} decoding="async" onError={() => setFailed(id)} />
+          : <span key={id} className="history-photo-missing"><ImageOff size={28} aria-hidden="true" /><span>Fotografia indisponível</span></span>)}
       </figure>
       <div className="history-viewer-info">
         {/* Only the text is re-mounted (fade); the buttons keep keyboard focus while navigating. */}

@@ -2,6 +2,10 @@ import { test, expect, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { itemsOf, treeItems, treeRegions } from '../src/data/successTree'
 import { skipOpening } from './helpers'
+import { features } from '../src/data/features'
+
+// The section is switched off (src/data/features.ts); its tests come back with it.
+test.skip(!features.successTree, 'Árvore da Jornada desativada no site')
 
 const shots = 'docs/screenshots/arvore'
 const errorsOf = (page: Page) => {

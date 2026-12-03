@@ -8,7 +8,7 @@
       "format": "PNG",
       "width": 1254,
       "height": 1254,
-      "bytes": 1265383,
+      "bytes": 1147699,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/teo-joinha.webp",
@@ -168,14 +168,14 @@
       "file": "gia-tablet.png",
       "path": "assets/brandbook/personagens/gia/gia-tablet.png",
       "format": "PNG",
-      "width": 1087,
-      "height": 1447,
-      "bytes": 870527,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1095714,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-tablet.webp",
         "width": 760,
-        "height": 1012
+        "height": 1350
       }
     },
     {
@@ -184,14 +184,14 @@
       "file": "gia-ideia.png",
       "path": "assets/brandbook/personagens/gia/gia-ideia.png",
       "format": "PNG",
-      "width": 1086,
-      "height": 1448,
-      "bytes": 763848,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1054806,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-ideia.webp",
         "width": 760,
-        "height": 1013
+        "height": 1350
       }
     },
     {
@@ -200,14 +200,14 @@
       "file": "gia-acenando.png",
       "path": "assets/brandbook/personagens/gia/gia-acenando.png",
       "format": "PNG",
-      "width": 1086,
-      "height": 1448,
-      "bytes": 769268,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1147601,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-acenando.webp",
         "width": 760,
-        "height": 1013
+        "height": 1350
       }
     },
     {
@@ -216,14 +216,14 @@
       "file": "gia-apontando.png",
       "path": "assets/brandbook/personagens/gia/gia-apontando.png",
       "format": "PNG",
-      "width": 1086,
-      "height": 1448,
-      "bytes": 888840,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1075131,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-apontando.webp",
         "width": 760,
-        "height": 1013
+        "height": 1350
       }
     },
     {
@@ -232,14 +232,14 @@
       "file": "gia-apresentando.png",
       "path": "assets/brandbook/personagens/gia/gia-apresentando.png",
       "format": "PNG",
-      "width": 1087,
-      "height": 1447,
-      "bytes": 832105,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1027700,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-apresentando.webp",
         "width": 760,
-        "height": 1012
+        "height": 1350
       }
     },
     {
@@ -248,14 +248,14 @@
       "file": "gia-explicando.png",
       "path": "assets/brandbook/personagens/gia/gia-explicando.png",
       "format": "PNG",
-      "width": 1086,
-      "height": 1448,
-      "bytes": 839145,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1055928,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-explicando.webp",
         "width": 760,
-        "height": 1013
+        "height": 1350
       }
     },
     {
@@ -264,14 +264,14 @@
       "file": "gia-atencao.png",
       "path": "assets/brandbook/personagens/gia/gia-atencao.png",
       "format": "PNG",
-      "width": 1087,
-      "height": 1447,
-      "bytes": 845934,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1063950,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-atencao.webp",
         "width": 760,
-        "height": 1012
+        "height": 1350
       }
     },
     {
@@ -280,14 +280,14 @@
       "file": "gia-comemorando.png",
       "path": "assets/brandbook/personagens/gia/gia-comemorando.png",
       "format": "PNG",
-      "width": 1086,
-      "height": 1448,
-      "bytes": 919903,
+      "width": 941,
+      "height": 1672,
+      "bytes": 1078478,
       "background": "transparente",
       "preview": {
         "path": "assets/brandbook/personagens/previas/gia-comemorando.webp",
         "width": 760,
-        "height": 1013
+        "height": 1350
       }
     }
   ],
@@ -305,12 +305,12 @@
   "zips": {
     "teo": {
       "path": "assets/brandbook/personagens/materiais-teo-gazin.zip",
-      "bytes": 7785477,
+      "bytes": 7667894,
       "files": 9
     },
     "gia": {
       "path": "assets/brandbook/personagens/materiais-gia-gazin.zip",
-      "bytes": 7281456,
+      "bytes": 9186212,
       "files": 9
     }
   }

@@ -7,16 +7,16 @@ import { PositioningBody } from '../positioning/PositioningBody'
 import { VerbalBody } from '../verbal/VerbalBody'
 import { PhysicalBody } from '../physical/PhysicalBody'
 import { PhotoVideoBody } from '../photo/PhotoVideoBody'
-import { GovernanceBody } from '../governance/GovernanceBody'
 import { CampaignsBody } from '../campaigns/CampaignsBody'
 import { DigitalBody } from '../digital/DigitalBody'
 import { InternalCommunicationBody } from '../internal/InternalCommunicationBody'
 import { SponsorshipsBody } from '../sponsorships/SponsorshipsBody'
 import { CharactersBody } from '../characters/CharactersBody'
 import { OurBrandsBody } from '../brands/OurBrandsBody'
+import { ChapterSubnav } from './ChapterSubnav'
 
 /** Chapters whose lead is an editorial statement revealed word by word. */
-const editorialLead = (chapter: Chapter) => (chapter.layout === 'positioning' || chapter.layout === 'verbal' || chapter.layout === 'physical' || chapter.layout === 'photo' || chapter.layout === 'governance' || chapter.layout === 'campaigns' || chapter.layout === 'digital' || chapter.layout === 'internal' || chapter.layout === 'sponsorships' || chapter.layout === 'characters' || chapter.layout === 'our-brands') && !!chapter.description?.length
+const editorialLead = (chapter: Chapter) => (chapter.layout === 'positioning' || chapter.layout === 'verbal' || chapter.layout === 'physical' || chapter.layout === 'photo' || chapter.layout === 'campaigns' || chapter.layout === 'digital' || chapter.layout === 'internal' || chapter.layout === 'sponsorships' || chapter.layout === 'characters' || chapter.layout === 'our-brands') && !!chapter.description?.length
 
 export function ChapterHeader({ chapter }: { chapter: Chapter }) {
   return <header className="chapter-header">
@@ -75,7 +75,6 @@ function ChapterBody({ chapter }: { chapter: Chapter }) {
   if (chapter.layout === 'verbal') return <VerbalBody chapter={chapter} />
   if (chapter.layout === 'physical') return <PhysicalBody chapter={chapter} />
   if (chapter.layout === 'photo') return <PhotoVideoBody chapter={chapter} />
-  if (chapter.layout === 'governance') return <GovernanceBody chapter={chapter} />
   if (chapter.layout === 'campaigns') return <CampaignsBody chapter={chapter} />
   if (chapter.layout === 'digital') return <DigitalBody chapter={chapter} />
   if (chapter.layout === 'internal') return <InternalCommunicationBody chapter={chapter} />
@@ -109,6 +108,7 @@ export function BrandbookChapter({ chapter }: { chapter: Chapter }) {
         <ChapterHeader chapter={chapter} />
         <ChapterNavigation chapter={chapter} />
       </div>
+      <ChapterSubnav chapter={chapter} />
       <ChapterBody chapter={chapter} />
     </div>
   </section>

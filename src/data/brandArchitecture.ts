@@ -20,7 +20,6 @@ export const mainBrand = {
 export const architecture = {
   rule: 'As logomarcas das unidades de negócio devem seguir os padrões estabelecidos pela logomarca principal.',
   note: 'Para determinados tipos de negócio, a logomarca pode seguir outros padrões, principalmente de cores, mas sempre preservando a essência da logomarca “mãe”.',
-  signature: 'Uma Gazin para todos!',
   holding: 'gazin-holding',
   /** Clockwise as drawn in the manual: left-bottom, left-top, top, right-top, right-bottom. */
   clusters: [

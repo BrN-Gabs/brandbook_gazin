@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { features } from '../src/data/features'
 
 test.use({ viewport: { width: 1440, height: 1000 } })
 
@@ -11,12 +12,12 @@ test('Preferência reduzida permite ativação explícita, persistência e retor
   await page.getByRole('button', { name: 'Ativar animações', exact: true }).click()
   await expect(page.locator('html')).toHaveClass(/motion-enabled/)
   await expect(page.locator('html')).toHaveClass(/lenis/)
-  await expect(page.locator('.pin-spacer')).toHaveCount(3) // Missão, Nossa História e Árvore
+  await expect(page.locator('.pin-spacer')).toHaveCount(features.successTree ? 3 : 2) // Missão, Nossa História e (se ativa) Árvore
   await expect(page.locator('.mission-word').last()).toHaveCSS('opacity', '0.5')
   await expect(page.getByRole('button', { name: 'Reduzir animações', exact: true })).toBeVisible()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/motion-enabled/)
-  await expect(page.locator('.pin-spacer')).toHaveCount(3)
+  await expect(page.locator('.pin-spacer')).toHaveCount(features.successTree ? 3 : 2)
   await page.mouse.wheel(0, 400)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(350)
   await page.getByRole('button', { name: 'Reduzir animações', exact: true }).click()

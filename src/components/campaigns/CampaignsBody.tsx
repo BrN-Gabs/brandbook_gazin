@@ -1,9 +1,9 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowDown, Ban, Check, Eye, Handshake, Tv } from 'lucide-react'
+import { Ban, Check, Eye, FileArchive, Handshake, Tv } from 'lucide-react'
 import type { Chapter, Subsection } from '../../data/brandChapters'
-import { campaigns, creative, gazinLogo, hierarchy, institutional, logoOf, months, pagePreviewOf, promotional, standardization, supplierCampaign } from '../../data/campaigns'
+import { campaigns, creative, gazinLogo, hierarchy, institutional, logoOf, logosZip, months, pagePreviewOf, promotional, standardization, supplierCampaign } from '../../data/campaigns'
 import { base, CampaignArt, CampaignViewerProvider, LogoDownload, useCampaignViewer } from './CampaignViewer'
-import { CalendarDownload, CampaignLibrary } from './CampaignLibrary'
+import { CalendarDownload } from './CampaignLibrary'
 import '../../styles/campaigns.css'
 
 /** Mosaic card with the same anatomy as the other chapters (ids and navigation preserved). */
@@ -17,7 +17,6 @@ function Card({ subsection, text, className = '', children }: { subsection: Subs
     <div className="cp-content">{children}</div>
   </article>
 }
-const toLibrary = () => document.getElementById('cp-library-title')?.scrollIntoView({ block: 'start', behavior: document.documentElement.classList.contains('motion-enabled') ? 'smooth' : 'auto' })
 
 // ── 05.1 ───────────────────────────────────────────────────────────────────────────────
 function InstitutionalFeature() {
@@ -69,7 +68,9 @@ function PromotionalOverview() {
         </li>
       })}</ol>
     </div>
-    <button type="button" className="cp-view" onClick={toLibrary}>Abrir a biblioteca completa<ArrowDown size={15} aria-hidden="true" /></button>
+    <a className="cp-button cp-promo-zip" href={`${base}${logosZip.path}`} download={logosZip.fileName} type="application/zip">
+      <FileArchive size={17} aria-hidden="true" />Baixar todas as logos 2027<small>ZIP · {logosZip.count} arquivos originais · {logosZip.sizeMB.toLocaleString('pt-BR')} MB</small>
+    </a>
   </div>
 }
 
@@ -134,9 +135,9 @@ function CreativeDemo() {
         <img src={`${base}${gazinLogo.src}`} alt="Logo Gazin" width={gazinLogo.width} height={gazinLogo.height} loading="lazy" decoding="async" />
         <p><b>{creative.brandRule.title}</b>{creative.brandRule.text}</p>
       </div>
-      <dl className="cp-principles">{creative.principles.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
       <p className="cp-muted">{hierarchy.demoNote}</p>
     </div>
+    <dl className="cp-principles cp-creative-principles">{creative.principles.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
   </div>
 }
 
@@ -150,6 +151,8 @@ function HierarchyDemo() {
         <button type="button" aria-pressed={active === index} aria-controls="cp-level-detail" onClick={() => setActive(index)}><b>{item.number}</b>{item.title}</button>
       </li>)}</ol>
       <p id="cp-level-detail" className="cp-level-detail" aria-live="polite" key={level.id}><b>{level.title}</b>{level.text}</p>
+    </div>
+    <div className="cp-hierarchy-aside">
       <p className="cp-muted">{hierarchy.flexible}</p>
       <div className="cp-transparency"><p className="cp-kicker">Transparência comercial · evitar</p><ul>{hierarchy.transparency.map(item => <li key={item}>{item}</li>)}</ul></div>
     </div>
@@ -211,7 +214,6 @@ export function CampaignsBody({ chapter }: { chapter: Chapter }) {
       <Card subsection={hierarchySection} text={hierarchy.text} className="is-hierarchy"><HierarchyDemo /></Card>
       <Card subsection={standardSection} text={standardization.text} className="is-standard"><StandardizationDemo /></Card>
       <CalendarDownload />
-      <CampaignLibrary />
     </div>
   </CampaignViewerProvider>
 }

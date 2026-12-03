@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { ArrowUp, ChevronDown, Menu, X } from 'lucide-react'
 import { brandContent as content } from '../data/brandContent'
 import { brandChapters } from '../data/brandChapters'
+import { isSectionVisible } from '../data/features'
 
 type Entry = { id: string; number?: string; label: string; children?: { id: string; number: string; label: string }[] }
 
 // The essence sections that already existed, then the chapters (all generated from data).
-const essence: Entry[] = content.navigation.map(item => ({ id: item.id, label: item.id === 'pilares' ? 'Pilares da Marca' : item.label }))
+const essence: Entry[] = content.navigation.filter(item => isSectionVisible(item.id)).map(item => ({ id: item.id, label: item.id === 'pilares' ? 'Pilares da Marca' : item.label }))
 const chapters: Entry[] = brandChapters.map(chapter => ({
   id: chapter.id, number: chapter.number, label: chapter.title,
   children: chapter.subsections.map(subsection => ({ id: subsection.id, number: subsection.number, label: subsection.title })),

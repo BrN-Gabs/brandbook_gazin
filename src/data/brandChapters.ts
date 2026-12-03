@@ -10,7 +10,6 @@ import { positioningIntro, positioningTitle } from './positioning'
 import { verbalIntro } from './verbalIdentity'
 import { physicalIntro, physicalTitle } from './physicalCommunication'
 import { photoVideoIntro } from './photoVideo'
-import { governanceIntro } from './governance'
 import { campaignsIntro } from './campaigns'
 import { digitalIntro } from './digitalCommunication'
 import { internalIntro } from './internalCommunication'
@@ -47,7 +46,7 @@ export type Subsection = {
 }
 
 /** Composição visual do capítulo: varia o ritmo do scroll dentro do mesmo sistema. */
-export type ChapterLayout = 'split' | 'bento' | 'rows' | 'rail' | 'mosaic' | 'devices' | 'tree' | 'flow' | 'identity' | 'positioning' | 'verbal' | 'physical' | 'photo' | 'governance' | 'campaigns' | 'digital' | 'internal' | 'sponsorships' | 'characters' | 'our-brands'
+export type ChapterLayout = 'split' | 'bento' | 'rows' | 'rail' | 'mosaic' | 'devices' | 'tree' | 'flow' | 'identity' | 'positioning' | 'verbal' | 'physical' | 'photo' | 'campaigns' | 'digital' | 'internal' | 'sponsorships' | 'characters' | 'our-brands'
 /** Fundo do capítulo, sempre dentro da família de azuis (ou branco para respiro). */
 export type ChapterTheme = 'night' | 'deep' | 'brand' | 'light'
 
@@ -103,14 +102,15 @@ export const brandChapters: Chapter[] = [
       'Use estas diretrizes sempre que a marca Gazin for aplicada, em peças institucionais, comerciais ou internas. Todas as versões corretas da logomarca estão disponíveis para download, com e sem o slogan “Sempre fazendo o melhor pra Você!”.',
     ],
     subsections: [
-      ['A Logomarca', ['logo', 'text']],
-      ['Cores Institucionais', ['colors', 'text']],
-      ['Tipografia', ['typography', 'text']],
-      ['Versões e Aplicações', ['logo', 'example']],
-      ['Área de Segurança', ['grid', 'logo']],
-      ['Reduções e Legibilidade', ['logo', 'text']],
-      ['Usos Incorretos', ['do-dont', 'example']],
-      ['Elementos Gráficos', ['graphics', 'text']],
+      // Fixed ids: the order changed (Elementos Gráficos right after A Logomarca), the anchors did not.
+      ['A Logomarca', ['logo', 'text'], '1'],
+      ['Elementos Gráficos', ['graphics', 'text'], '8'],
+      ['Cores Institucionais', ['colors', 'text'], '2'],
+      ['Tipografia', ['typography', 'text'], '3'],
+      ['Versões e Aplicações', ['logo', 'example'], '4'],
+      ['Área de Segurança', ['grid', 'logo'], '5'],
+      ['Reduções e Legibilidade', ['logo', 'text'], '6'],
+      ['Usos Incorretos', ['do-dont', 'example'], '7'],
       // Inserido depois: id fixo, para a Arquitetura manter o id "identidade-visual-9".
       ['Iconografia', ['graphics', 'gallery'], 'iconografia'],
       // Mescla do antigo capítulo 09 · Arquitetura de Marcas com as marcas para download.
@@ -133,7 +133,6 @@ export const brandChapters: Chapter[] = [
     ['Téo: Atendimento e Relacionamento', ['brand', 'example']],
     ['GI.A: Inteligência Artificial Gazin', ['devices', 'example']],
     ['Diretrizes de Aplicação', ['do-dont', 'text']],
-    ['Biblioteca de Personagens', ['gallery', 'document']],
   ] }),
   // Conteúdo em proposta editorial (validação institucional pendente): os subtópicos são
   // renderizados por src/components/verbal/ (textos em src/data/verbalIdentity.ts).
@@ -210,17 +209,6 @@ export const brandChapters: Chapter[] = [
     ['Patrocínios Esportivos', ['gallery', 'brand']],
     ['Materiais e Comunicação de Eventos', ['gallery', 'print']],
     ['Participação em Feiras', ['flow', 'document']],
-  ] }),
-  // Regras documentadas + modelos de referência (validação pendente): renderizado por
-  // src/components/governance/ (textos em src/data/governance.ts).
-  chapter({ id: 'governanca', title: 'Governança da Marca', layout: 'governance', theme: 'light', status: 'draft',
-    leadTitle: governanceIntro.title, description: [governanceIntro.text],
-    subsections: [
-    ['Responsabilidades e Gestão da Marca', ['text', 'document']],
-    ['Fluxos de Aprovação', ['flow', 'text']],
-    ['Diretrizes de Utilização', ['text', 'document']],
-    ['Usos Incorretos e Restrições', ['do-dont', 'text']],
-    ['Atualizações e Manutenção do Manual da Marca', ['text', 'document']],
   ] }),
 ].map((build, index) => build(String(index + 1).padStart(2, '0')))
 
